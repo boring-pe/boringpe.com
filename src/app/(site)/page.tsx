@@ -28,7 +28,7 @@ export default async function Home() {
             {c.intro}
           </p>
           <div className="flex items-center justify-center">
-            <Link href="/stack" className="px-8 py-4 bg-white text-slate-950 font-semibold rounded-md hover:bg-slate-200 transition-colors">
+            <Link href="/boring-marrow" className="px-8 py-4 bg-white text-slate-950 font-semibold rounded-md hover:bg-slate-200 transition-colors">
               Explore Our Boring Marrow
             </Link>
           </div>
@@ -67,7 +67,7 @@ export default async function Home() {
             ))}
           </div>
 
-          <Link id="stack" href="/stack" className="group block scroll-mt-28 mt-6 p-8 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-slate-600 transition-colors">
+          <Link id="boring-marrow" href="/boring-marrow" className="group block scroll-mt-28 mt-6 p-8 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-slate-600 transition-colors">
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center">
               <div>
             <div className="text-xs font-semibold text-slate-500 mb-1">Separate from the three</div>

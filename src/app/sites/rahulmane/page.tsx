@@ -42,7 +42,7 @@ export default async function RahulManePage() {
             chambers and incubators. It runs through the Boring Marrow at Boring PE.
           </p>
           <a
-            href="https://boringpe.com/stack#advisory"
+            href="https://boringpe.com/boring-marrow#advisory"
             className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300"
           >
             Founder advisory <ArrowRight className="w-4 h-4" />

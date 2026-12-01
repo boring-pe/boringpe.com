@@ -23,7 +23,8 @@ const nextConfig: NextConfig = {
   // Earlier names still open this page: Boring Studio, then Boring Stack, now Boring Marrow.
   async redirects() {
     return [
-      { source: "/studio", destination: "/stack", permanent: true },
+      { source: "/studio", destination: "/boring-marrow", permanent: true },
+      { source: "/stack", destination: "/boring-marrow", permanent: true },
       { source: "/portal/verticals/studio", destination: "/portal/verticals/stack", permanent: true },
     ];
   },

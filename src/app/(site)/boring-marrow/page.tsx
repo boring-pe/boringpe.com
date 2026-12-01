@@ -6,7 +6,7 @@ import { seeAlso } from "../_components/see-also";
 
 // The opening line is editable from the portal (Super Admin > Site content).
 export const revalidate = 60;
-export const generateMetadata = () => pageMeta("Boring Marrow: Rahul Mane", "/stack", "stackBody");
+export const generateMetadata = () => pageMeta("Boring Marrow: Rahul Mane", "/boring-marrow", "stackBody");
 
 const ADVISORY_LINK = "/connect?topic=Founder%20advisory";
 
@@ -14,7 +14,7 @@ export default async function Page() {
   const [c, r] = await Promise.all([getSiteContent("boringpe"), getSiteContent("rahulmane")]);
   const bio = (r.bio ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   return (
-    <div data-page="stack">
+    <div data-page="boring-marrow">
       <PageHero art={<AdvisoryIllustration className="w-full h-auto" />} title="Boring Marrow" lead={c.stackBody} />
       <Rail title={r.name || "Rahul Mane"} intro={r.tagline}>
         <div className="space-y-4 max-w-2xl text-slate-300 leading-relaxed" data-about-rahul>
@@ -80,7 +80,7 @@ export default async function Page() {
         email={c.contactEmail}
         href={ADVISORY_LINK}
       />
-      <SeeAlso here="stack" items={seeAlso(c, "/stack")} />
+      <SeeAlso here="boring-marrow" items={seeAlso(c, "/boring-marrow")} />
     </div>
   );
 }

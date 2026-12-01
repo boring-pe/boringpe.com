@@ -1,7 +1,7 @@
 /** The public site's pages, in menu order. */
 export const SITE_PAGES = [
   { href: "/", label: "Home" },
-  { href: "/stack", label: "Boring Marrow" },
+  { href: "/boring-marrow", label: "Boring Marrow" },
   { href: "/build", label: "Build" },
   { href: "/co-build", label: "Co-Build" },
   { href: "/own", label: "Own" },

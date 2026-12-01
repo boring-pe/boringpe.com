@@ -2448,7 +2448,7 @@ await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; 
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/stack", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/boring-marrow", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
@@ -2479,7 +2479,7 @@ await step("public site: every menu item is its own page with the shared menu an
 
   // Boring Marrow: founder advisory, with a request link that preselects the topic; the old address redirects.
   await p.goto("/studio");
-  await p.waitForURL(/\/stack$/);
+  await p.waitForURL(/\/boring-marrow$/);
   assert.match(await txt(p, "#advisory"), /Ways to work with Rahul[\s\S]*Mentoring[\s\S]*Pricing is on request/);
   assert.ok(await p.locator("[data-about-rahul]").count(), "Boring Marrow is Rahul Mane's page");
   assert.doesNotMatch(await flat(p), /What the Stack provides|Who the Stack serves/, "internal services are not described publicly");
