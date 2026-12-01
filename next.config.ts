@@ -20,7 +20,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  // Boring Studio became Boring Stack: old links keep working.
+  // Earlier names still open this page: Boring Studio, then Boring Stack, now Boring Marrow.
   async redirects() {
     return [
       { source: "/studio", destination: "/stack", permanent: true },

@@ -139,7 +139,7 @@ and copying. The Super Admin's **Security** page (`/portal/security`) shows the 
 - Pages carry `noai, noimageai` and a copyright notice; images cannot be embedded by other sites
   (`Cross-Origin-Resource-Policy`), and no page can be framed.
 - `/.well-known/security.txt` says how to report a problem.
-- boringpe.com has a page per menu item (`src/app/(site)/`): Home, Build, Co-Build, Own, Boring Stack, Impact
+- boringpe.com has a page per menu item (`src/app/(site)/`): Home, Build, Co-Build, Own, Boring Marrow, Impact
   Marrow, Media and About Us, sharing one menu and footer, with a `sitemap.xml`. All wording comes from
   Site content, including the Impact Marrow, Media and About Us text.
 - `/llms.txt` ([llmstxt.org](https://llmstxt.org)) gives AI assistants a short guide to Boring PE, built from the
@@ -160,7 +160,7 @@ expenses and investments at every level, straight from the books:
 - **Net worth** is assets less liabilities as booked. **At market value** counts investments at their
   latest valuation instead of their cost.
 - A level counts money that moves inside it once: a stake one unit holds in another unit inside the
-  level is dropped (that company's own books carry it), Boring Stack fees are neither income nor
+  level is dropped (that company's own books carry it), Boring Marrow fees are neither income nor
   expense when Boring PE is inside, and a gift between two units inside is not an expense.
 - Download CSV gives every level. Super Admin, Admin and Partner seats can open it, and each sees only
   the workspaces they have; Rahul Mane's level is the Super Admin's alone.
@@ -175,13 +175,13 @@ in the menu:
 | Build | `/portal/verticals/build` | Ventures Boring PE builds and runs. |
 | Co-Build | `/portal/verticals/co-build` | Ventures built with an operator on revenue or profit share. |
 | Own | `/portal/verticals/own` | Holdings and stakes, with current value and cost still held. |
-| Boring Stack (Enable) | `/portal/verticals/stack` | Manages all of Boring PE's activities, Build, Co-Build and Own, and the portal and business operations behind them. Not a separate legal entity: it is the Boring PE workspace itself. |
+| Boring Marrow (Enable) | `/portal/verticals/stack` | Manages all of Boring PE's activities, Build, Co-Build and Own, and the portal and business operations behind them. Not a separate legal entity: it is the Boring PE workspace itself. |
 
 - Each page shows this financial year's figures, the vertical's ventures or holdings, open deals,
-  invoices, open tasks and matching insights. Boring Stack also compares every vertical side by side
-  and earns the Boring Stack fee each venture pays.
+  invoices, open tasks and matching insights. Boring Marrow also compares every vertical side by side
+  and earns the Boring Marrow fee each venture pays.
 - Invoices, money entries and tasks carry a vertical. When none is chosen it comes from the entity:
-  Boring PE's own books belong to Boring Stack, a venture's company takes the venture's vertical, a
+  Boring PE's own books belong to Boring Marrow, a venture's company takes the venture's vertical, a
   holding's company takes the holding's, and a task takes its deal's (`migrations/0025_verticals.sql`).
 - The invoice, money and task lists filter by vertical (`?vertical=build|co_build|own|enable`).
 - Super Admin, Admin and Partner seats see the verticals.
@@ -248,7 +248,7 @@ The menu has eight groups. Each one answers one question, and every page sits in
 | --- | --- | --- |
 | Overview | What is happening, and what needs me? | Dashboard, Insights, Assistant, Guides |
 | Pipeline & contacts | Who do we deal with? | Deal Pipeline, Contacts, Inbox, WhatsApp, Calendar |
-| Verticals & holdings | What do we build, co-build, own and enable? | Build, Co-Build, Own, Boring Stack, Ventures, Portfolio, Impact Marrow |
+| Verticals & holdings | What do we build, co-build, own and enable? | Build, Co-Build, Own, Boring Marrow, Ventures, Portfolio, Impact Marrow |
 | Money & books | Where is every rupee? | Money, Invoices, Bank reconciliation, Books, Fixed assets, Budgets, MIS reports, Net worth |
 | People & work | Who does what, and what waits for a decision? | Tasks, Approvals, People & payroll |
 | Records & compliance | What proof do we keep? | BIDU Vault, KYC, Password vault |
@@ -257,7 +257,7 @@ The menu has eight groups. Each one answers one question, and every page sits in
 
 Workflows connect the modules (`src/lib/workflows-calc.ts` holds the pure steps; `src/lib/workflows.ts` holds the queries). Progress is never stored. Each step is read from the records it depends on, so a workflow can never disagree with the books.
 
-- **Deal to cash** (Boring Stack): close the deal, verify the contact (KYC), raise the invoice, get paid, match it to the bank.
+- **Deal to cash** (Boring Marrow): close the deal, verify the contact (KYC), raise the invoice, get paid, match it to the bank.
 - **Deal to holding** (Own, Co-Build): close the deal, KYC, record the holding, invest, match it to the bank.
 - **Deal to venture** (Build): close the deal, KYC, set up the venture, book the first period.
 - **Closing a deal** runs `onDealClosed` once per deal. It does this whether the owner moved the deal or approved a request to move it, and `deals.closed_at` stops it running twice. It opens the next step as a task for whoever added the deal, and a KYC case for the contact if they have none.
@@ -348,7 +348,7 @@ expense accounts that jumped well above their usual month. The rules live in
 | --- | --- | --- |
 | Books | `/portal/books` | Double-entry books per entity (Boring PE, Impact Marrow, its fund, SPVs, ventures). Balanced, immutable entries enforced in the database; corrections by reversal. Trial balance, P&L, balance sheet. |
 | Portfolio | `/portal/portfolio` | Holdings across asset classes, invest / income / exit / valuation posting to the holder's books, MOIC; cap tables; access links for external people. |
-| Ventures | `/portal/ventures` | Build and Co-Build ventures, operators on revenue or profit share, monthly close posting revenue, costs, operator payables and the Boring Stack fee. |
+| Ventures | `/portal/ventures` | Build and Co-Build ventures, operators on revenue or profit share, monthly close posting revenue, costs, operator payables and the Boring Marrow fee. |
 | People | `/portal/people` | Employees per entity, leave with yearly balances, pay runs (draft, post, pay) posting to the books; self-service "My record". |
 | Impact Marrow | `/portal/marrow` | Contributions from Boring PE or Rahul personally into the Impact Marrow Fund's books. |
 | BIDU Vault | `/portal/vault` | Documents up to 4 MB stored in Postgres, team-only or shared with people linked to an SPV, venture or holding; always downloaded, never rendered. |

@@ -85,7 +85,7 @@ test("the menu is MECE: eight groups, each answering one question, every page in
   const listed = Object.values(expect).flat();
   assert.equal(new Set(listed).size, listed.length, "no page in two groups");
   assert.deepEqual([...listed].sort(), SECTIONS.map((s) => s.id).sort(), "no page left out");
-  assert.deepEqual(SECTIONS.filter((s) => s.id.startsWith("v_")).map((s) => s.label), ["Build", "Co-Build", "Own", "Boring Stack"]);
+  assert.deepEqual(SECTIONS.filter((s) => s.id.startsWith("v_")).map((s) => s.label), ["Build", "Co-Build", "Own", "Boring Marrow"]);
   for (const g of GROUPS) assert.ok(SECTIONS.some((s) => s.group === g.id), `${g.label} is not empty`);
 });
 

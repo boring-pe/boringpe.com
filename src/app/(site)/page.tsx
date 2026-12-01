@@ -29,7 +29,7 @@ export default async function Home() {
           </p>
           <div className="flex items-center justify-center">
             <Link href="/stack" className="px-8 py-4 bg-white text-slate-950 font-semibold rounded-md hover:bg-slate-200 transition-colors">
-              Explore Our Boring Stack
+              Explore Our Boring Marrow
             </Link>
           </div>
         </div>
@@ -47,7 +47,7 @@ export default async function Home() {
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-blue-400 mb-3">Boring PE</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Build, Co-Build and Own</h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              Three separate activities of Boring PE. They are not Boring Stack, and they are not mixed with each other.
+              Three separate activities of Boring PE. They are not Boring Marrow, and they are not mixed with each other.
             </p>
           </div>
 
@@ -71,7 +71,7 @@ export default async function Home() {
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center">
               <div>
             <div className="text-xs font-semibold text-slate-500 mb-1">Separate from the three</div>
-            <h3 className="text-xl font-bold text-white mb-3">Boring Stack</h3>
+            <h3 className="text-xl font-bold text-white mb-3">Boring Marrow</h3>
             <p className="text-sm text-slate-400 leading-relaxed max-w-3xl">{c.stackBody}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm text-blue-400 group-hover:text-blue-300">Read more <ArrowRight className="w-4 h-4" /></span>
           

@@ -76,7 +76,7 @@ export const SECTIONS: { id: SectionId; href: string; label: string; group: Grou
   { id: "v_build", href: "/portal/verticals/build", label: "Build", group: "verticals" },
   { id: "v_co_build", href: "/portal/verticals/co-build", label: "Co-Build", group: "verticals" },
   { id: "v_own", href: "/portal/verticals/own", label: "Own", group: "verticals" },
-  { id: "v_studio", href: "/portal/verticals/stack", label: "Boring Stack", group: "verticals" },
+  { id: "v_studio", href: "/portal/verticals/stack", label: "Boring Marrow", group: "verticals" },
   { id: "ventures", href: "/portal/ventures", label: "Ventures", group: "verticals" },
   { id: "portfolio", href: "/portal/portfolio", label: "Portfolio", group: "verticals" },
   { id: "marrow", href: "/portal/marrow", label: "Impact Marrow", group: "verticals" },

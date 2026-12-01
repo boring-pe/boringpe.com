@@ -5,7 +5,7 @@
 export type StepState = "done" | "current" | "todo" | "stopped";
 export type Step = { id: string; label: string; state: StepState; detail: string; action?: { label: string; href: string } };
 
-/** Where a closed deal goes next. Boring Stack (enable) bills fees; Own and Co-Build hold a stake; Build runs a venture. */
+/** Where a closed deal goes next. Boring Marrow (enable) bills fees; Own and Co-Build hold a stake; Build runs a venture. */
 export type DealPath = "cash" | "holding" | "venture";
 export const pathOf = (pillar: string): DealPath => (pillar === "enable" ? "cash" : pillar === "build" ? "venture" : "holding");
 export const PATH_LABEL: Record<DealPath, string> = { cash: "Deal to cash", holding: "Deal to holding", venture: "Deal to venture" };

@@ -253,7 +253,7 @@ await step("Super Admin lands on the console and sees all three workspaces; dash
   assert.match(A.page.url(), /\/portal\/console$/);
   // Group headings are rendered uppercase, so compare without case.
   const nav = (await A.page.locator('nav[aria-label="Portal"]').innerText()).toLowerCase();
-  for (const label of ["Overview", "Pipeline & contacts", "Verticals & holdings", "Money & books", "People & work", "Records & compliance", "Admin", "Contacts", "Security", "Insights", "Net worth", "Build", "Co-Build", "Own", "Boring Stack", "Ventures", "Rahul Mane · private", "Console", "Site content", "Approvals", "Personal desk"]) {
+  for (const label of ["Overview", "Pipeline & contacts", "Verticals & holdings", "Money & books", "People & work", "Records & compliance", "Admin", "Contacts", "Security", "Insights", "Net worth", "Build", "Co-Build", "Own", "Boring Marrow", "Ventures", "Rahul Mane · private", "Console", "Site content", "Approvals", "Personal desk"]) {
     assert.ok(nav.includes(label.toLowerCase()), label);
   }
   await A.page.goto("/portal/dashboard");
@@ -880,7 +880,7 @@ await step("ventures: a Build venture inside Boring PE pays no fee; the operator
   await A.page.click('button:has-text("Close month")');
   await A.page.waitForSelector("text=Month closed");
   const text = (await A.page.locator('article[data-period="2026-10"]').innerText()).replace(/\s+/g, " ");
-  assert.ok(/Boring Stack fee ₹0\.00/i.test(text) && /Net to venture ₹56,000\.00/i.test(text), text);
+  assert.ok(/Boring Marrow fee ₹0\.00/i.test(text) && /Net to venture ₹56,000\.00/i.test(text), text);
   assert.ok(/Cafe Operator ₹24,000\.00/.test(text), text);
   await A.page.waitForLoadState("networkidle");
   await A.page.fill('input[name="month"]', "2026-10");
@@ -913,7 +913,7 @@ await step("ventures: a Co-Build venture in its SPV pays the fee to Boring PE; s
   await A.page.click('button:has-text("Close month")');
   await A.page.waitForSelector("text=Month closed");
   const text = (await A.page.locator('article[data-period="2026-10"]').innerText()).replace(/\s+/g, " ");
-  assert.ok(/Boring Stack fee ₹5,000\.00/i.test(text) && /Net to venture ₹52,000\.00/i.test(text), text);
+  assert.ok(/Boring Marrow fee ₹5,000\.00/i.test(text) && /Net to venture ₹52,000\.00/i.test(text), text);
   await A.page.locator('tr[data-payout="Alpha Operator"] button:has-text("Mark paid")').click();
   await A.page.waitForSelector("text=Operator paid");
   assert.ok(/Paid/.test(await A.page.locator('tr[data-payout="Alpha Operator"]').innerText()));
@@ -1284,14 +1284,14 @@ await step("invoicing: within the state it is CGST plus SGST; a cancelled invoic
   assert.ok(/Output IGST ₹18,000\.00/i.test(gst) && /Output CGST ₹0\.00/i.test(gst) && /B2B taxable value ₹1,00,000\.00/i.test(gst), gst);
 });
 
-await step("invoicing: the Boring Stack fee is a real invoice; settling it moves money in both entities' books", async () => {
+await step("invoicing: the Boring Marrow fee is a real invoice; settling it moves money in both entities' books", async () => {
   await A.page.goto("/portal/invoices?view=receivables");
   const row = (await A.page.locator('tr[data-receivable="Alpha SPV"]').innerText()).replace(/\s+/g, " ");
   assert.ok(/₹5,000\.00/.test(row), row);
   await A.page.goto("/portal/invoices");
   await A.page.locator('tr[data-invoice="INV/2026-27/0001"] a').click();
   await A.page.waitForLoadState("networkidle");
-  assert.ok(/Boring Stack fee: Alpha Co-Build, 2026-10/.test(await A.page.locator("[data-invoice-doc]").innerText()));
+  assert.ok(/Boring Marrow fee: Alpha Co-Build, 2026-10/.test(await A.page.locator("[data-invoice-doc]").innerText()));
   assert.equal(await A.page.locator('[data-confirm-trigger]:has-text("Cancel invoice")').count(), 0, "fee invoices are not cancelled by hand");
   await A.page.click('button:has-text("Settle between our entities")');
   await A.page.waitForSelector("text=Settled between our entities");
@@ -2188,7 +2188,7 @@ await step("shell: the menu lights the page, folds, shrinks to icons; quick add 
 });
 
 await step("workflows: contact, deal to cash, deal to holding, and spend to bank, each step one click from the record", async () => {
-  // A contact, then a Boring Stack deal with them.
+  // A contact, then a Boring Marrow deal with them.
   await A.page.goto("/portal/parties");
   await A.page.fill('#add input[name="name"]', "Northwind Labs");
   await A.page.fill('#add input[name="email"]', "ops@northwind.example");
@@ -2416,20 +2416,20 @@ await step("net worth: every level from all three together down to each unit, co
   assert.doesNotMatch(B.page.url(), /\/portal\/networth/, "an LP cannot open net worth");
 });
 
-await step("verticals: Build, Co-Build, Own and Boring Stack each have a page; records carry their vertical", async () => {
+await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; records carry their vertical", async () => {
   await A.page.goto("/portal/verticals/stack");
   assert.equal(await A.page.locator("[data-all-verticals] [data-row]").count(), 4);
-  assert.match(await txt(A.page, '[data-kpi="fees"]'), /Boring Stack fees/i);
-  assert.match(await txt(A.page, '[data-list="ventures"]'), /Alpha Co-Build/, "Boring Stack manages every venture");
+  assert.match(await txt(A.page, '[data-kpi="fees"]'), /Boring Marrow fees/i);
+  assert.match(await txt(A.page, '[data-list="ventures"]'), /Alpha Co-Build/, "Boring Marrow manages every venture");
 
   await A.page.goto("/portal/verticals/co-build");
   assert.match(await txt(A.page, '[data-list="ventures"]'), /Alpha Co-Build/);
   await A.page.goto("/portal/verticals/build");
   assert.doesNotMatch(await txt(A.page, '[data-list="ventures"]'), /Alpha Co-Build/, "a Co-Build venture is not under Build");
 
-  // The Boring Stack fee invoice belongs to Boring Stack, since Boring PE issues it.
+  // The Boring Marrow fee invoice belongs to Boring Marrow, since Boring PE issues it.
   await A.page.goto("/portal/invoices?vertical=enable");
-  assert.ok(await A.page.locator("[data-invoice]").count() > 0, "Boring PE's own invoices are Boring Stack's");
+  assert.ok(await A.page.locator("[data-invoice]").count() > 0, "Boring PE's own invoices are Boring Marrow's");
   await A.page.goto("/portal/invoices?vertical=own");
   assert.match(await flat(A.page), /No invoices yet/);
 
@@ -2448,7 +2448,7 @@ await step("verticals: Build, Co-Build, Own and Boring Stack each have a page; r
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/stack", "Boring Stack"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/stack", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
@@ -2477,11 +2477,11 @@ await step("public site: every menu item is its own page with the shared menu an
   assert.ok(await p.locator("#site-menu").isHidden(), "closes after a choice");
   await p.setViewportSize({ width: 1280, height: 800 });
 
-  // Boring Stack: founder advisory, with a request link that preselects the topic; the old address redirects.
+  // Boring Marrow: founder advisory, with a request link that preselects the topic; the old address redirects.
   await p.goto("/studio");
   await p.waitForURL(/\/stack$/);
   assert.match(await txt(p, "#advisory"), /Ways to work with Rahul[\s\S]*Mentoring[\s\S]*Pricing is on request/);
-  assert.ok(await p.locator("[data-about-rahul]").count(), "Boring Stack is Rahul Mane's page");
+  assert.ok(await p.locator("[data-about-rahul]").count(), "Boring Marrow is Rahul Mane's page");
   assert.doesNotMatch(await flat(p), /What the Stack provides|Who the Stack serves/, "internal services are not described publicly");
   await p.click('a:has-text("Request a conversation")');
   await p.waitForURL(/\/connect\?topic=Founder/);

@@ -4,7 +4,7 @@ export const SITE_PAGES = [
   { href: "/build", label: "Build" },
   { href: "/co-build", label: "Co-Build" },
   { href: "/own", label: "Own" },
-  { href: "/stack", label: "Boring Stack" },
+  { href: "/stack", label: "Boring Marrow" },
   { href: "/impact-marrow", label: "Impact Marrow" },
   { href: "/media", label: "Media" },
   { href: "/about", label: "About Us" },

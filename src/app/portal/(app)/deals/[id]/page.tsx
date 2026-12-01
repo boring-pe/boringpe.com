@@ -78,7 +78,7 @@ export default async function DealRecord({ params, searchParams }: { params: Pro
         <p role="status" className={`rounded-md border px-3 py-2 text-sm ${banner.bad ? "border-red-500/30 bg-red-500/10 text-red-300" : "border-blue-500/30 bg-blue-500/10 text-blue-200"}`}>{banner.text}</p>
       ) : null}
 
-      <WorkflowSteps steps={steps} title={PATH_LABEL[path]} note={path === "cash" ? "Boring Stack fees are invoiced" : path === "holding" ? "the stake goes into Portfolio" : "the venture runs in Ventures"} />
+      <WorkflowSteps steps={steps} title={PATH_LABEL[path]} note={path === "cash" ? "Boring Marrow fees are invoiced" : path === "holding" ? "the stake goes into Portfolio" : "the venture runs in Ventures"} />
 
       {/* The two actions the steps point at that are done on this page. */}
       {facts?.partyId && facts.kyc === "none" && canKyc ? (

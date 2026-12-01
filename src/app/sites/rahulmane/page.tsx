@@ -39,7 +39,7 @@ export default async function RahulManePage() {
           <h2 id="work-with-me" className="text-xl font-semibold text-white">Work with me</h2>
           <p className="mt-2 text-slate-400 leading-relaxed">
             I share what I have learned building businesses with founders: advisory calls, mentoring, enablement strategy, and talks and workshops for
-            chambers and incubators. It runs through the Boring Stack at Boring PE.
+            chambers and incubators. It runs through the Boring Marrow at Boring PE.
           </p>
           <a
             href="https://boringpe.com/stack#advisory"
