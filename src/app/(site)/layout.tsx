@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Building2 } from "lucide-react";
 import { getSiteContent } from "@/lib/content";
 import { SiteNav } from "./_components/site-nav";
@@ -22,11 +23,10 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </p>
           </div>
           <div>
-            <h4 className="text-white font-semibold mb-4">Internal</h4>
             <ul className="space-y-3 text-sm text-slate-400">
+              <li><Link href="/career" className="hover:text-white transition-colors">Career</Link></li>
+              <li><Link href="/legal" className="hover:text-white transition-colors">Legal</Link></li>
               <li><a href="https://portal.boringpe.com" className="hover:text-white transition-colors">Portal Login</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Privacy Policy</a></li>
-              <li><a href="#" className="hover:text-white transition-colors">Terms of Service</a></li>
             </ul>
           </div>
         </div>
