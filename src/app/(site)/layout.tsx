@@ -19,7 +19,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
             </div>
             <p className="text-justify text-slate-500 text-sm max-w-sm mb-6">{c.footerTagline}</p>
             <p className="text-justify text-slate-600 text-xs">
-              © {new Date().getFullYear()} Boring PE Venture. All Rights Reserved. Content may not be copied, republished or used to train AI models without permission.
+              © {new Date().getFullYear()} Boring PE Venture. All Rights Reserved.
             </p>
           </div>
           <div>
