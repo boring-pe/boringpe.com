@@ -5,14 +5,15 @@ import { Menu, PanelLeftClose, PanelLeftOpen, X } from "lucide-react";
 import { SearchButton } from "./_shell/controls";
 import { RailContext } from "./_shell/rail";
 import { RAIL_COOKIE } from "@/lib/nav-calc";
+import { MobileTabBar, type MobileTab } from "./_shell/mobile-tabs";
 
 /**
  * The portal shell. Carries the person's theme, accent and density for the design system. On phones
  * the sidebar is a drawer that closes when a link in it is tapped or the backdrop is; from tablet
  * width up it stays beside the content. Clicking a notice dismisses it.
  */
-export function PortalFrame({ sidebar, headerEnd, prefs, initialRail = false, children }: {
-  sidebar: React.ReactNode; headerEnd: React.ReactNode; prefs: { theme: string; accent: string; density: string }; initialRail?: boolean; children: React.ReactNode;
+export function PortalFrame({ sidebar, headerEnd, prefs, initialRail = false, mobileTabs = [], children }: {
+  sidebar: React.ReactNode; headerEnd: React.ReactNode; prefs: { theme: string; accent: string; density: string }; initialRail?: boolean; mobileTabs?: MobileTab[]; children: React.ReactNode;
 }) {
   const [open, setOpen] = useState(false);
   // From tablet width up the sidebar can fold to an icon rail; the choice is kept on this device.
@@ -82,8 +83,9 @@ export function PortalFrame({ sidebar, headerEnd, prefs, initialRail = false, ch
           </div>
           <div className="flex shrink-0 items-center gap-1.5 md:gap-2">{headerEnd}</div>
         </header>
-        <main className="mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-hidden p-4 md:p-8">{children}</main>
+        <main className={`mx-auto w-full min-w-0 max-w-7xl flex-1 overflow-x-hidden ${mobileTabs.length ? "px-4 pt-4 pb-24 md:p-8" : "p-4 md:p-8"}`}>{children}</main>
       </div>
+      <MobileTabBar tabs={mobileTabs} moreOpen={open} onMore={() => setOpen((o) => !o)} />
     </div>
   );
 }

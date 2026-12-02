@@ -24,6 +24,7 @@ import { FOLD_COOKIE, parseFolds, RAIL_COOKIE } from "@/lib/nav-calc";
 import { QuickAddHost } from "./_shell/quick-add";
 import type { QuickKind } from "./_shell/quick-actions";
 import { SidebarNav, type NavEntry, type NavGroup } from "./_shell/sidebar-nav";
+import type { MobileTab } from "./_shell/mobile-tabs";
 
 export const metadata: Metadata = {
   title: "Boring Portal",
@@ -150,8 +151,19 @@ export default async function PortalLayout({ children }: { children: React.React
     ...ACTIONS.filter((a) => items.some((i) => i.id === a.section)).map((a) => ({ kind: "action" as const, label: a.label, href: a.href, hint: a.hint })),
   ];
 
+  const MOBILE: { id: SectionId; label: string }[] = [
+    { id: "dashboard", label: "Home" },
+    { id: "deals", label: "Deals" },
+    { id: "money", label: "Money" },
+    { id: "tasks", label: "Tasks" },
+  ];
+  const mobileTabs: MobileTab[] = MOBILE.flatMap((tab) => {
+    const item = items.find((i) => i.id === tab.id);
+    return item ? [{ id: tab.id, href: item.href, label: tab.label }] : [];
+  });
+
   return (
-    <PortalFrame sidebar={sidebar} headerEnd={headerEnd} prefs={{ theme: prefs.theme, accent: prefs.accent, density: prefs.density }} initialRail={initialRail}>
+    <PortalFrame sidebar={sidebar} headerEnd={headerEnd} prefs={{ theme: prefs.theme, accent: prefs.accent, density: prefs.density }} initialRail={initialRail} mobileTabs={mobileTabs}>
       <Suspense fallback={null}><NavProgress /></Suspense>
       <Crumbs items={items.map((i) => ({ href: i.href, label: i.label, group: groupLabel(i.group) }))} workspace={workspaceLabel(ws.view)} />
       {children}

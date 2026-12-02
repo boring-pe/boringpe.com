@@ -42,7 +42,8 @@ export function proxy(request: NextRequest) {
 
   const isLogin = effective === "/portal/login" || effective.startsWith("/portal/login/");
   // KYC consent pages are opened by the person being verified, who has no seat.
-  const isPublic = effective.startsWith("/portal/verify/");
+  // The install manifest has to load before anyone is signed in.
+  const isPublic = effective.startsWith("/portal/verify/") || effective === "/portal/manifest.webmanifest";
   if (effective.startsWith("/portal") && !isLogin && !isPublic) {
     const hasSession = request.cookies
       .getAll()
