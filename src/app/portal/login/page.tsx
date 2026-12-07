@@ -1,5 +1,6 @@
 import { IDLE_MINUTES } from "@/lib/security-calc";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Building2 } from "lucide-react";
 import { getCurrentUser } from "@/lib/dal";
@@ -93,6 +94,9 @@ export default async function LoginPage({
           {flags.linkedin ? <Social provider="linkedin" label="Continue with LinkedIn" /> : null}
           {flags.email ? <MagicLinkForm /> : null}
         </div>
+        <p className="mt-8 text-sm text-slate-500">
+          <Link href="/portal/install" className="text-slate-300 underline underline-offset-4 hover:text-white">Install the app</Link>
+        </p>
       </div>
     </main>
   );
