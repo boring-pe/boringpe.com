@@ -33,6 +33,7 @@ export function SiteNav() {
   });
 
   const here = (href: string) => path === href;
+  const itemClass = (href: string, on: string, off: string) => (here(href) ? on : off);
 
   return (
     <nav ref={bar} aria-label="Site" className="fixed top-0 inset-x-0 z-50 bg-slate-950/85 backdrop-blur-md border-b border-slate-800">
@@ -43,17 +44,26 @@ export function SiteNav() {
         </Link>
 
         <ul data-bar className="hidden lg:flex flex-1 items-center justify-center gap-1 text-sm">
-          {SITE_PAGES.map(({ href, label }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={here(href) ? "page" : undefined}
-                className={`block whitespace-nowrap rounded-md px-3 py-2 transition-colors ${
-                  here(href) ? "bg-slate-800/80 text-white" : "text-slate-300 hover:bg-slate-800/50 hover:text-white"
-                }`}
-              >
-                {label}
-              </Link>
+          {SITE_PAGES.map((item) => (
+            <li key={item.href}>
+              {"external" in item && item.external ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="block whitespace-nowrap rounded-md px-3 py-2 text-slate-300 transition-colors hover:bg-slate-800/50 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  href={item.href}
+                  aria-current={here(item.href) ? "page" : undefined}
+                  className={`block whitespace-nowrap rounded-md px-3 py-2 transition-colors ${itemClass(item.href, "bg-slate-800/80 text-white", "text-slate-300 hover:bg-slate-800/50 hover:text-white")}`}
+                >
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
@@ -79,16 +89,28 @@ export function SiteNav() {
 
       <div id="site-menu" hidden={!open} className="lg:hidden border-t border-slate-800 bg-slate-950">
         <ul className="max-w-7xl mx-auto px-4 py-3 grid gap-1 sm:grid-cols-2">
-          {SITE_PAGES.map(({ href, label }) => (
-            <li key={href}>
-              <Link
-                href={href}
-                aria-current={here(href) ? "page" : undefined}
-                onClick={() => setOpen(false)}
-                className={`block rounded-md px-3 py-3 text-base ${here(href) ? "bg-slate-800 text-white" : "text-slate-300 hover:bg-slate-800/60 hover:text-white"}`}
-              >
-                {label}
-              </Link>
+          {SITE_PAGES.map((item) => (
+            <li key={item.href}>
+              {"external" in item && item.external ? (
+                <a
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setOpen(false)}
+                  className="block rounded-md px-3 py-3 text-base text-slate-300 hover:bg-slate-800/60 hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ) : (
+                <Link
+                  href={item.href}
+                  aria-current={here(item.href) ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className={`block rounded-md px-3 py-3 text-base ${itemClass(item.href, "bg-slate-800 text-white", "text-slate-300 hover:bg-slate-800/60 hover:text-white")}`}
+                >
+                  {item.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
