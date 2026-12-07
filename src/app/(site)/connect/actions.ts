@@ -2,7 +2,7 @@
 
 import { getSql } from "@/lib/db";
 
-const TOPICS = ["Build", "Co-Build", "Own", "Founder advisory", "Impact Marrow", "Something else"] as const;
+const TOPICS = ["Build", "Co-Build", "Own", "Boring Marrow", "Impact Marrow", "Something else"] as const;
 const TIMES = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"];
 
 export type ConnectState = { ok: true } | { ok: false; error: string };
@@ -14,7 +14,8 @@ export async function submitConnect(_: ConnectState | null, formData: FormData):
   const organisation = String(formData.get("organisation") ?? "").trim();
   const email = String(formData.get("email") ?? "").trim().toLowerCase();
   const phone = String(formData.get("phone") ?? "").trim();
-  const topic = String(formData.get("topic") ?? "");
+  const rawTopic = String(formData.get("topic") ?? "");
+  const topic = rawTopic === "Founder advisory" ? "Boring Marrow" : rawTopic;
   const note = String(formData.get("note") ?? "").trim();
   const date = String(formData.get("date") ?? "");
   const time = String(formData.get("time") ?? "");

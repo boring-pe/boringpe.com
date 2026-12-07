@@ -47,7 +47,7 @@ export default async function Home() {
             <p className="text-xs font-semibold tracking-[0.18em] uppercase text-blue-400 mb-3">Boring PE</p>
             <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">Build, Co-Build and Own</h2>
             <p className="text-slate-400 max-w-2xl mx-auto">
-              Three separate activities of Boring PE. They are not Boring Marrow, and they are not mixed with each other.
+              {c.frameworkIntro}
             </p>
           </div>
 
@@ -70,7 +70,7 @@ export default async function Home() {
           <Link id="boring-marrow" href="/boring-marrow" className="group block scroll-mt-28 mt-6 p-8 bg-slate-900/60 border border-slate-800 rounded-xl hover:border-slate-600 transition-colors">
             <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_18rem] md:items-center">
               <div>
-            <div className="text-xs font-semibold text-slate-500 mb-1">Separate from the three</div>
+            <div className="text-xs font-semibold text-slate-500 mb-1">Enable</div>
             <h3 className="text-xl font-bold text-white mb-3">Boring Marrow</h3>
             <p className="text-sm text-slate-400 leading-relaxed max-w-3xl">{c.stackBody}</p>
             <span className="mt-4 inline-flex items-center gap-1 text-sm text-blue-400 group-hover:text-blue-300">Read more <ArrowRight className="w-4 h-4" /></span>

@@ -25,7 +25,7 @@ export function buildLlmsTxt(c: Record<string, string>, base = SITE_URL): string
     `- [Co-Build](${base}/co-build): ${line(c.coBuildBody)}`,
     `- [Own](${base}/own): ${line(c.ownBody)}`,
     `- [Boring Marrow](${base}/boring-marrow): ${line(c.stackBody)}`,
-    `- [Founder advisory](${base}/boring-marrow#advisory): Rahul Mane advises founders on building, running and growing their businesses: advisory calls, mentoring, enablement strategy, talks and workshops. Pricing on request.`,
+    `- [Enable](${base}/boring-marrow#advisory): Consulting, advisory, enablement, go-to-market, access to market, finance, technology, capacity building, business diagnostic and mentoring. For for-profit businesses and non-profits. Inside Boring PE, Boring Marrow manages and operates Build, Co-Build and Own.`,
     "",
     "## For founders",
     "",

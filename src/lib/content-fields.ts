@@ -37,7 +37,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         label: "Framework intro",
         max: 300,
         multiline: true,
-        default: "Three separate activities of Boring PE: Build, Co-Build and Own. They are not Boring Marrow.",
+        default: "Three separate activities of Boring PE: Build, Co-Build and Own. Boring Marrow manages and operates them inside the firm. They are not mixed with each other.",
       },
       { key: "buildBody", label: "Build, part of Boring PE", max: 300, multiline: true, default: "Boring PE builds businesses on its own. Build is not part of Boring Marrow." },
       { key: "coBuildBody", label: "Co-Build, part of Boring PE", max: 300, multiline: true, default: "Boring PE co-builds with partners. Co-Build is separate from Build and from Own." },
@@ -47,15 +47,15 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         label: "Enable (internal description, not shown on the public site)",
         max: 300,
         multiline: true,
-        default: "Enable is not one of those three. It runs through Boring Marrow and supports Boring PE. It does not build, co-build or own.",
+        default: "Enable is Boring Marrow. It helps for-profit businesses and non-profits, and it manages and operates Build, Co-Build and Own inside Boring PE.",
       },
       {
         key: "stackBody",
-        label: "Boring Marrow page: Rahul Mane",
+        label: "Boring Marrow page",
         max: 400,
         multiline: true,
         default:
-          "Boring Marrow is Rahul Mane's page at Boring PE. Here he shares what he has learned building businesses with founders, through consulting, mentoring, advice and enablement strategy.",
+          "Boring Marrow is Boring PE's Enable firm. It helps for-profit businesses and non-profits. Inside the firm, it manages and operates Build, Co-Build and Own.",
       },
       { key: "foundersTitle", label: "Founders section title", max: 120, default: "You Built It. We Protect and Scale It." },
       {
@@ -87,7 +87,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         label: "About Us page",
         max: 800,
         multiline: true,
-        default: "Boring PE is a private enterprise. Build, Co-Build, and Own are its three activities. Impact Marrow sits beside the firm. Through Boring Marrow, Rahul Mane shares his expertise with founders.",
+        default: "Boring PE is a private enterprise. Build, Co-Build and Own are its three activities. Boring Marrow is the Enable firm: it helps for-profit businesses and non-profits, and it manages and operates those three activities inside Boring PE. Impact Marrow sits beside the firm.",
       },
       { key: "contactEmail", label: "Contact email", max: 254, email: true, default: "hello@boringpe.com" },
       {

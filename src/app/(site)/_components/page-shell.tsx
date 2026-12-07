@@ -34,7 +34,7 @@ export function StructureMap({ here }: { here: Here }) {
             {box("own", "Own")}
           </div>
           <div aria-hidden className="mx-6 h-3 border-x border-dashed border-slate-700" />
-          {box("boring-marrow", "Boring Marrow", "Rahul Mane: advice, mentoring and enablement strategy")}
+          {box("boring-marrow", "Boring Marrow", "Enable: for-profit and non-profit, and internal operations")}
         </div>
         <div className="sm:w-32 sm:shrink-0 sm:self-stretch">
           {box("impact-marrow", "Impact Marrow", "beside the firm", "sm:h-full")}

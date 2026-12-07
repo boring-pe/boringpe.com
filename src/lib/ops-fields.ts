@@ -15,7 +15,7 @@ export const VERTICALS = [
   { id: "build", slug: "build", label: "Build", note: "Businesses Boring PE builds on its own, run by operators on revenue or profit share." },
   { id: "co_build", slug: "co-build", label: "Co-Build", note: "Businesses built with partners and operators; an SPV only when equity is shared." },
   { id: "own", slug: "own", label: "Own", note: "Businesses and stakes Boring PE owns: holdings, valuations and exits." },
-  { id: "enable", slug: "stack", label: "Boring Marrow", note: "Enable: manages all of Boring PE's activities, Build, Co-Build and Own, and the portal and business operations behind them." },
+  { id: "enable", slug: "stack", label: "Boring Marrow", note: "Enable: helps for-profit businesses and non-profits, and manages and operates Build, Co-Build and Own inside Boring PE." },
 ] as const;
 export type Vertical = (typeof VERTICALS)[number]["id"];
 export const isVertical = (v: unknown): v is Vertical => VERTICALS.some((x) => x.id === v);

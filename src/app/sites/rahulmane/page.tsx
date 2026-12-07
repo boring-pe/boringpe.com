@@ -38,14 +38,13 @@ export default async function RahulManePage() {
         <section className="mt-12 rounded-xl border border-slate-800 bg-slate-900/50 p-6" aria-labelledby="work-with-me" data-work-with-me>
           <h2 id="work-with-me" className="text-xl font-semibold text-white">Work with me</h2>
           <p className="mt-2 text-slate-400 leading-relaxed">
-            I share what I have learned building businesses with founders: advisory calls, mentoring, enablement strategy, and talks and workshops for
-            chambers and incubators. It runs through the Boring Marrow at Boring PE.
+            I lead Boring Marrow at Boring PE. It is the Enable practice: consulting, advisory, enablement and the rest of the work, for for-profit businesses and non-profits.
           </p>
           <a
             href="https://boringpe.com/boring-marrow#advisory"
             className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300"
           >
-            Founder advisory <ArrowRight className="w-4 h-4" />
+            Boring Marrow <ArrowRight className="w-4 h-4" />
           </a>
         </section>
 

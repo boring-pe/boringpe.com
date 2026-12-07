@@ -161,7 +161,7 @@ export function OwnIllustration({ className }: Props) {
 }
 
 /**
- * Boring Marrow, Rahul Mane's page: a founder's route drawn on a map, from where the business is to
+ * Boring Marrow, the Enable firm: a founder's route drawn on a map, from where the business is to
  * where it is going, with guidance at the turns (a call, mentoring, a strategy) and a compass.
  */
 export function AdvisoryIllustration({ className }: Props) {

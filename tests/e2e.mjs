@@ -2477,15 +2477,15 @@ await step("public site: every menu item is its own page with the shared menu an
   assert.ok(await p.locator("#site-menu").isHidden(), "closes after a choice");
   await p.setViewportSize({ width: 1280, height: 800 });
 
-  // Boring Marrow: founder advisory, with a request link that preselects the topic; the old address redirects.
+  // Boring Marrow: the Enable practice, with a request link that preselects the topic; the old address redirects.
   await p.goto("/studio");
   await p.waitForURL(/\/boring-marrow$/);
-  assert.match(await txt(p, "#advisory"), /Ways to work with Rahul[\s\S]*Mentoring[\s\S]*Pricing is on request/);
-  assert.ok(await p.locator("[data-about-rahul]").count(), "Boring Marrow is Rahul Mane's page");
+  assert.match(await txt(p, "#advisory"), /Consulting[\s\S]*Mentoring[\s\S]*Fees are agreed in writing/);
+  assert.ok(await p.locator("[data-about-rahul]").count(), "Rahul Mane leads Boring Marrow");
   assert.doesNotMatch(await flat(p), /What the Stack provides|Who the Stack serves/, "internal services are not described publicly");
   await p.click('a:has-text("Request a conversation")');
-  await p.waitForURL(/\/connect\?topic=Founder/);
-  assert.equal(await p.getAttribute("form[data-topic]", "data-topic"), "Founder advisory", "the topic is preselected");
+  await p.waitForURL(/\/connect\?topic=Boring/);
+  assert.equal(await p.getAttribute("form[data-topic]", "data-topic"), "Boring Marrow", "the topic is preselected");
 
   // The home page's cards lead to the pages.
   await p.goto("/");
