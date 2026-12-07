@@ -2448,7 +2448,7 @@ await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; 
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/boring-marrow", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/boring-marrow", "Boring Marrow"], ["/sevastack", "Sevastack"], ["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
