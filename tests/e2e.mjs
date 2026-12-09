@@ -36,6 +36,7 @@ const ctx = async () => {
 async function login(page, email, password) {
   await page.goto("/portal/login");
   await page.fill('input[name="email"]', email);
+  await page.click('button:has-text("Password")');
   await page.fill('input[name="password"]', password);
   await page.click('button:has-text("Sign in")');
 }
