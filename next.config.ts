@@ -25,6 +25,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/studio", destination: "/boring-marrow", permanent: true },
       { source: "/stack", destination: "/boring-marrow", permanent: true },
+      { source: "/sevastack", destination: "/", permanent: true },
       { source: "/portal/verticals/studio", destination: "/portal/verticals/stack", permanent: true },
     ];
   },

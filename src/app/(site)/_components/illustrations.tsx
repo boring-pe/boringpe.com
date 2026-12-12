@@ -274,25 +274,3 @@ export function AboutIllustration({ className }: Props) {
     </Frame>
   );
 }
-
-/** Sevastack: one stack of records for an NGO, donors on top, the books underneath. */
-export function SevastackIllustration({ className }: Props) {
-  return (
-    <Frame className={className}>
-      <Ground y={258} />
-      {[
-        [78, 168, 244, 78],
-        [92, 128, 216, 52],
-        [106, 86, 188, 52],
-      ].map(([x, y, w, h], i) => (
-        <g key={y}>
-          <rect x={x} y={y} width={w} height={h} rx={3} stroke={i === 0 ? INK : SOFT} strokeWidth={1.75} fill={i === 1 ? WASH : "rgba(15,23,42,0.9)"} />
-          <line x1={x + 16} y1={y + 18} x2={x + w - 16} y2={y + 18} stroke={FAINT} strokeWidth={1} />
-          <line x1={x + 16} y1={y + 30} x2={x + w * 0.55} y2={y + 30} stroke={i === 1 ? BLUE : SOFT} strokeWidth={1.25} />
-        </g>
-      ))}
-      <circle cx={292} cy={78} r={16} stroke={BLUE} strokeWidth={2} />
-      <path d="M285 78 L290 83 L300 72" stroke={BLUE} strokeWidth={2} />
-    </Frame>
-  );
-}

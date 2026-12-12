@@ -2,7 +2,6 @@
 export const SITE_PAGES = [
   { href: "/", label: "Home" },
   { href: "/boring-marrow", label: "Boring Marrow" },
-  { href: "/sevastack", label: "Sevastack" },
   { href: "/build", label: "Build" },
   { href: "/own", label: "Own" },
   { href: "/co-build", label: "Co-Build" },

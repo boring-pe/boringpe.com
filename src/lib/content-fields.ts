@@ -83,14 +83,6 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
       },
       { key: "mediaBody", label: "Media page", max: 600, multiline: true, default: "Announcements from Boring PE will be published here." },
       {
-        key: "sevastackBody",
-        label: "Sevastack page",
-        max: 400,
-        multiline: true,
-        default:
-          "Sevastack is the NGO management software for Indian trusts, societies and Section 8 companies. Donors, 80G receipts, FCRA dates, accounts, people and CSR, in one place.",
-      },
-      {
         key: "aboutBody",
         label: "About Us page",
         max: 800,

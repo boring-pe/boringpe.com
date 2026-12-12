@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Here = "build" | "co-build" | "own" | "boring-marrow" | "sevastack" | "impact-marrow" | "about" | "media";
+type Here = "build" | "co-build" | "own" | "boring-marrow" | "impact-marrow" | "about" | "media";
 
 /**
  * Where a page sits in Boring PE: the three activities side by side, Boring Marrow underneath
