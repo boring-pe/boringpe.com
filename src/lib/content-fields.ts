@@ -79,7 +79,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         max: 600,
         multiline: true,
         default:
-          "The social and economic initiative beside Boring PE. It is funded by Rahul Mane and by Boring PE through its own fund. It is not Build, Co-Build, Own, or the Boring Marrow.",
+          "The social and economic initiative beside Boring PE. It is funded through its own fund. It is not Build, Co-Build, Own, or Boring Marrow.",
       },
       { key: "mediaBody", label: "Media page", max: 600, multiline: true, default: "Announcements from Boring PE will be published here." },
       {

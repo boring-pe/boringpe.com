@@ -66,7 +66,7 @@ export function FirmElevation({ className }: Props) {
       {pillar(348, "Own")}
       {/* the foundation: Boring Marrow */}
       <rect x={84} y={236} width={356} height={30} rx={2} stroke={BLUE} strokeWidth={2} fill="rgba(59,130,246,0.18)" />
-      <text x={262} y={256} textAnchor="middle" fill="#bfdbfe" fontSize={12} fontFamily="Inter, sans-serif">Boring Marrow · Rahul Mane&apos;s experience behind every business</text>
+      <text x={262} y={256} textAnchor="middle" fill="#bfdbfe" fontSize={12} fontFamily="Inter, sans-serif">Boring Marrow</text>
       {/* Impact Marrow beside the firm */}
       <g>
         <line x1={540} y1={266} x2={540} y2={186} stroke={INK} strokeWidth={2} />

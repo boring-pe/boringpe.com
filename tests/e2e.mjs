@@ -2482,7 +2482,8 @@ await step("public site: every menu item is its own page with the shared menu an
   await p.goto("/studio");
   await p.waitForURL(/\/boring-marrow$/);
   assert.match(await txt(p, "#advisory"), /Consulting[\s\S]*Mentoring[\s\S]*Fees are agreed in writing/);
-  assert.ok(await p.locator("[data-about-rahul]").count(), "Rahul Mane leads Boring Marrow");
+  assert.equal(await p.locator("[data-about-rahul]").count(), 0, "founder details stay off Boring Marrow");
+  assert.doesNotMatch(await flat(p), /Rahul Mane/);
   assert.doesNotMatch(await flat(p), /What the Stack provides|Who the Stack serves/, "internal services are not described publicly");
   await p.click('a:has-text("Request a conversation")');
   await p.waitForURL(/\/connect\?topic=Boring/);

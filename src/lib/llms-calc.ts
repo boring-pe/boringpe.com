@@ -38,7 +38,6 @@ export function buildLlmsTxt(c: Record<string, string>, base = SITE_URL): string
     "",
     `- [Impact Marrow](${base}/impact-marrow): ${line(c.impactTagline)}. ${line(c.impactBody)}`,
     `- [About Boring PE](${base}/about): ${line(c.aboutBody)}`,
-    "- [Rahul Mane](https://rahulmane.com): Owner of Boring PE.",
     "",
     "## Optional",
     "",

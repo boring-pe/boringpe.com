@@ -24,8 +24,7 @@ const PRACTICES = [
 ];
 
 export default async function Page() {
-  const [c, r] = await Promise.all([getSiteContent("boringpe"), getSiteContent("rahulmane")]);
-  const bio = (r.bio ?? "").split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  const c = await getSiteContent("boringpe");
   return (
     <div data-page="boring-marrow">
       <PageHero art={<AdvisoryIllustration className="w-full h-auto" />} title="Boring Marrow" lead={c.stackBody} />
@@ -52,15 +51,6 @@ export default async function Page() {
             { title: "Kept separate", body: "Build, Co-Build and Own stay three activities of Boring PE. Boring Marrow does not merge them, and it does not replace them." },
           ]}
         />
-      </Rail>
-
-      <Rail title={r.name || "Rahul Mane"} intro="Boring Marrow is led by Rahul Mane.">
-        <div className="space-y-4 max-w-2xl text-slate-300 leading-relaxed" data-about-rahul>
-          {bio.map((p, k) => <p key={k}>{p}</p>)}
-          <p>
-            <a href="https://rahulmane.com" className="text-blue-400 hover:text-blue-300 underline underline-offset-4">More at rahulmane.com</a>
-          </p>
-        </div>
       </Rail>
 
       <Rail title="How an engagement starts">

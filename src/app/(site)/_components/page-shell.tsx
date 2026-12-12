@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 type Here = "build" | "co-build" | "own" | "boring-marrow" | "sevastack" | "impact-marrow" | "about" | "media";
 
 /**
- * Where a page sits in Boring PE: the three activities side by side, Boring Marrow (Rahul Mane) underneath
+ * Where a page sits in Boring PE: the three activities side by side, Boring Marrow underneath
  * them, Impact Marrow beside the firm. The current page is lit; every box links to its page.
  */
 export function StructureMap({ here }: { here: Here }) {

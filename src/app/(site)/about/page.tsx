@@ -29,12 +29,6 @@ export default async function Page() {
           ]}
         />
       </Rail>
-      <Rail title="Who is behind it">
-        <p className="text-slate-300 leading-relaxed max-w-2xl">
-          Boring PE is owned by{" "}
-          <a href="https://rahulmane.com" className="text-blue-400 hover:text-blue-300 underline underline-offset-4">Rahul Mane</a>.
-        </p>
-      </Rail>
       <ContactBand title={c.foundersTitle} body={c.foundersBody} label={c.ctaLabel} email={c.contactEmail} />
       <SeeAlso here="about" items={seeAlso(c, "/about")} />
     </div>
