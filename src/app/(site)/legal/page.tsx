@@ -42,7 +42,7 @@ export default async function LegalPage() {
 
         <div className="space-y-3 text-slate-400 leading-relaxed">
           <h2 className="text-xl font-semibold text-white">Your rights</h2>
-          <p>You can ask to see what is held, correct it, erase it, withdraw consent, or raise a grievance. Use the form. Boring PE will reply to the same email, as soon as it can and within 30 days.</p>
+          <p>You can ask to see what is held, correct it, erase it, withdraw consent, name someone to act for you, or raise a grievance. Use the form. Boring PE will reply to the same email, as soon as it can and within 30 days.</p>
         </div>
 
         <div>

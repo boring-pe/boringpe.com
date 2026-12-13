@@ -9,6 +9,7 @@ export const RIGHTS = [
   { id: "correction", label: "Correct something that is wrong" },
   { id: "erasure", label: "Erase what you no longer need" },
   { id: "withdraw", label: "Withdraw my consent" },
+  { id: "nominate", label: "Name someone to act for me" },
   { id: "grievance", label: "Raise a grievance" },
 ] as const;
 
@@ -17,3 +18,30 @@ export type RightId = (typeof RIGHTS)[number]["id"];
 export function isRight(value: string): value is RightId {
   return RIGHTS.some((right) => right.id === value);
 }
+
+export type HeldConnect = {
+  name: string;
+  organisation: string;
+  phone: string;
+  topic: string;
+  note: string;
+  slot: string;
+  whatsapp: boolean;
+  consent: string;
+};
+
+/** The plain-text pack sent when someone asks what is held. */
+export function accessText(connect: HeldConnect[], seat: string | null): string {
+  const lines = ["This is what Boring PE holds for this email.", ""];
+  if (connect.length === 0) lines.push("Connect with Us: nothing.");
+  else {
+    lines.push("Connect with Us:");
+    for (const row of connect) {
+      lines.push(`- ${row.slot}: ${row.name}, ${row.organisation}, ${row.phone}, topic ${row.topic}${row.whatsapp ? ", WhatsApp allowed" : ""}. Consent ${row.consent}.`);
+      if (row.note) lines.push(`  Note: ${row.note}`);
+    }
+  }
+  lines.push(seat ? `Portal seat: ${seat}.` : "Portal seat: none.");
+  return lines.join("\n");
+}
+
