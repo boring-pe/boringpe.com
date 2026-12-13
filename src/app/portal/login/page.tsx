@@ -45,6 +45,9 @@ export default async function LoginPage({
 
         <UnifiedLogin google={flags.google} linkedin={flags.linkedin} emailEnabled={flags.email} />
         <p className="mt-6 text-center text-sm text-slate-500">
+          Signing in uses your email only to open your seat.{" "}
+          <a href="https://boringpe.com/legal" className="underline underline-offset-4 hover:text-slate-800">Privacy notice</a>
+          {" · "}
           <Link href="/portal/install" className="underline underline-offset-4 hover:text-slate-800">Install the app</Link>
         </p>
       </div>

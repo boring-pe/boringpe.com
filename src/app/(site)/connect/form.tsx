@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { submitConnect, type ConnectState } from "./actions";
+import { CONSENT_TEXT } from "@/lib/privacy";
 
 const TIMES = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"];
 const TOPICS = ["Build", "Co-Build", "Own", "Boring Marrow", "Impact Marrow", "Something else"];
@@ -119,9 +120,13 @@ export function ConnectForm({ topic = "Co-Build" }: { topic?: string }) {
             <span className="text-slate-300">Anything we should know</span>
             <textarea name="note" rows={3} maxLength={500} placeholder="Optional" className="mt-1.5 w-full rounded-md border border-slate-700 bg-slate-950 px-3 py-2.5 text-white placeholder:text-slate-600" />
           </label>
-          <label className="flex items-center gap-2 text-sm text-slate-300">
-            <input type="checkbox" name="whatsapp" defaultChecked className="accent-blue-500" />
+          <label className="flex items-start gap-2 text-sm text-slate-300">
+            <input type="checkbox" name="whatsapp" className="mt-1 accent-blue-500" />
             WhatsApp is fine for the confirmation
+          </label>
+          <label className="flex items-start gap-2 text-sm text-slate-300">
+            <input type="checkbox" name="consent" value="yes" required className="mt-1 accent-blue-500" />
+            <span>{CONSENT_TEXT} <a href="/legal" className="text-blue-400 underline underline-offset-4">Legal notice</a>.</span>
           </label>
           {state && !state.ok ? <p className="text-sm text-red-400">{state.error}</p> : null}
           <SubmitButton />

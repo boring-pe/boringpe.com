@@ -1,6 +1,7 @@
 "use server";
 
 import { getSql } from "@/lib/db";
+import { CONSENT_TEXT, NOTICE_VERSION } from "@/lib/privacy";
 
 const TOPICS = ["Build", "Co-Build", "Own", "Boring Marrow", "Impact Marrow", "Something else"] as const;
 const TIMES = ["10:00", "10:30", "11:00", "11:30", "12:00", "12:30", "14:00", "14:30", "15:00", "15:30", "16:00", "16:30", "17:00"];
@@ -36,11 +37,13 @@ export async function submitConnect(_: ConnectState | null, formData: FormData):
   const weekday = new Intl.DateTimeFormat("en-US", { timeZone: "Asia/Kolkata", weekday: "short" }).format(slot);
   if (weekday === "Sat" || weekday === "Sun") return { ok: false, error: "Pick a weekday." };
 
+  if (formData.get("consent") !== "yes") return { ok: false, error: "Tick the box to agree before we can keep these details." };
+
   const sql = await getSql();
   await sql.query(
-    `insert into connect_requests (name, organisation, email, phone, topic, note, slot_at, whatsapp)
-     values ($1, $2, $3, $4, $5, $6, $7, $8)`,
-    [name, organisation, email, phone, topic, note, slot.toISOString(), whatsapp],
+    `insert into connect_requests (name, organisation, email, phone, topic, note, slot_at, whatsapp, consent_at, consent_version)
+     values ($1, $2, $3, $4, $5, $6, $7, $8, now(), $9)`,
+    [name, organisation, email, phone, topic, note, slot.toISOString(), whatsapp, NOTICE_VERSION],
   );
   return { ok: true };
 }

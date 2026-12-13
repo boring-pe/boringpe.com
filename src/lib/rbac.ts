@@ -17,6 +17,7 @@ export type SectionId =
   | "v_own"
   | "v_studio"
   | "activity"
+  | "privacy"
   | "assistant"
   | "inbox"
   | "whatsapp"
@@ -101,6 +102,7 @@ export const SECTIONS: { id: SectionId; href: string; label: string; group: Grou
   { id: "console", href: "/portal/console", label: "Console", group: "admin" },
   { id: "access", href: "/portal/access", label: "Access", group: "admin" },
   { id: "security", href: "/portal/security", label: "Security", group: "admin" },
+  { id: "privacy", href: "/portal/privacy", label: "Privacy", group: "admin" },
   { id: "integrations", href: "/portal/integrations", label: "Integrations", group: "admin" },
   { id: "activity", href: "/portal/activity", label: "Activity", group: "admin" },
   { id: "content", href: "/portal/content", label: "Site content", group: "admin" },
@@ -110,10 +112,10 @@ export const SECTIONS: { id: SectionId; href: string; label: string; group: Grou
 
 const GRANTS: Record<Role, SectionId[]> = {
   super_admin: [
-    "console", "security", "integrations", "content", "dashboard", "assistant", "intelligence", "inbox", "calendar", "whatsapp", "portfolio", "ventures", "deals", "parties", "money", "books", "invoices", "bank", "assets", "budgets", "tasks", "people", "vault", "marrow",
+    "console", "security", "privacy", "integrations", "content", "dashboard", "assistant", "intelligence", "inbox", "calendar", "whatsapp", "portfolio", "ventures", "deals", "parties", "money", "books", "invoices", "bank", "assets", "budgets", "tasks", "people", "vault", "marrow",
     "reports", "networth", "approvals", "access", "personal", "kyc", "secrets", "guides", "activity", "v_build", "v_co_build", "v_own", "v_studio",
   ],
-  admin: ["dashboard", "assistant", "intelligence", "inbox", "calendar", "whatsapp", "portfolio", "ventures", "deals", "parties", "money", "books", "invoices", "bank", "assets", "budgets", "tasks", "people", "vault", "marrow", "reports", "networth", "approvals", "access", "kyc", "secrets", "guides", "activity", "v_build", "v_co_build", "v_own", "v_studio"],
+  admin: ["dashboard", "assistant", "intelligence", "inbox", "calendar", "whatsapp", "portfolio", "ventures", "deals", "parties", "money", "books", "invoices", "bank", "assets", "budgets", "tasks", "people", "vault", "marrow", "reports", "networth", "approvals", "access", "kyc", "secrets", "guides", "activity", "privacy", "v_build", "v_co_build", "v_own", "v_studio"],
   partner: ["dashboard", "assistant", "intelligence", "inbox", "calendar", "whatsapp", "portfolio", "ventures", "deals", "parties", "money", "books", "invoices", "bank", "assets", "budgets", "tasks", "people", "vault", "marrow", "reports", "networth", "approvals", "kyc", "secrets", "guides", "v_build", "v_co_build", "v_own", "v_studio"],
   operator: ["dashboard", "assistant", "inbox", "calendar", "portfolio", "ventures", "tasks", "people", "vault", "marrow", "approvals", "secrets", "guides"],
   cobuild_partner: ["dashboard", "assistant", "inbox", "calendar", "portfolio", "ventures", "tasks", "vault"],

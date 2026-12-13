@@ -106,6 +106,8 @@ export const LIMITS = {
   export: { limit: 30, window: 60 * 60 },
   /** File downloads by one person. */
   download: { limit: 300, window: 60 * 60 },
+  /** Privacy requests from one address. */
+  privacy: { limit: 8, window: 60 * 60 },
 } as const;
 
 export type Bucket = keyof typeof LIMITS;

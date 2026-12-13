@@ -77,7 +77,7 @@ test("the menu is MECE: eight groups, each answering one question, every page in
     finance: ["money", "invoices", "bank", "books", "assets", "budgets", "reports", "networth"],
     work: ["tasks", "approvals", "people"],
     records: ["vault", "kyc", "secrets"],
-    admin: ["console", "access", "security", "integrations", "activity", "content"],
+    admin: ["console", "access", "security", "privacy", "integrations", "activity", "content"],
     personal: ["personal"],
   };
   for (const [group, ids] of Object.entries(expect)) for (const id of ids) assert.equal(groupOf(id), group, id);
