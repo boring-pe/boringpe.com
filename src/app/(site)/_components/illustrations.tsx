@@ -229,33 +229,39 @@ export function ImpactIllustration({ className }: Props) {
 
 /** The four parts of Boring Marrow, kept separate on one framework. */
 export function FrameworkIllustration({ className }: Props) {
+  const plates = [
+    { x: 16, y: 40, label: "Build", mark: "build" },
+    { x: 208, y: 40, label: "Co-Build", mark: "cobuild" },
+    { x: 16, y: 138, label: "Own", mark: "own" },
+    { x: 208, y: 138, label: "Enable", mark: "enable" },
+  ] as const;
   return (
-    <Frame className={className} viewBox="0 0 400 230">
-      <text x={200} y={16} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={11} fontFamily="Inter, sans-serif">
+    <Frame className={className} viewBox="0 0 400 250">
+      <text x={200} y={18} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={12} fontFamily="Inter, sans-serif">
         Boring Business Building Framework
       </text>
-      <line x1={28} y1={26} x2={372} y2={26} stroke={FAINT} strokeWidth={1} />
-      <Ground y={196} />
-      {/* Build: a business still being raised */}
-      <rect x={40} y={112} width={52} height={84} stroke={INK} strokeWidth={1.5} />
-      <path d="M40 112 L66 82 L92 112" stroke={INK} strokeWidth={1.5} />
-      <line x1={66} y1={82} x2={66} y2={58} stroke={BLUE} strokeWidth={1.5} />
-      <path d="M66 58 L80 66 L66 74" stroke={BLUE} strokeWidth={1.25} fill={WASH} />
-      <text x={66} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Build</text>
-      {/* Co-Build: two parties meeting on one beam */}
-      <rect x={124} y={128} width={26} height={68} stroke={INK} strokeWidth={1.5} />
-      <rect x={162} y={116} width={26} height={80} stroke={INK} strokeWidth={1.5} />
-      <path d="M150 128 L150 96 L188 80 L188 116" stroke={BLUE} strokeWidth={1.5} />
-      <text x={156} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Co-Build</text>
-      {/* Own: a finished holding, kept */}
-      <rect x={220} y={100} width={52} height={96} stroke={INK} strokeWidth={1.5} fill="rgba(15,23,42,0.92)" />
-      <path d="M220 100 L246 74 L272 100" stroke={INK} strokeWidth={1.5} />
-      <rect x={238} y={132} width={16} height={22} stroke={BLUE} strokeWidth={1.25} />
-      <text x={246} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Own</text>
-      {/* Enable: an open support, not a business of its own */}
-      <path d="M310 196 L310 108 L362 108 L362 196" stroke={INK} strokeWidth={1.5} />
-      <path d="M310 140 L362 164 M362 140 L310 164" stroke={BLUE} strokeWidth={1.25} />
-      <text x={336} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Enable</text>
+      <line x1={16} y1={28} x2={384} y2={28} stroke={FAINT} strokeWidth={1} />
+      {plates.map((plate) => (
+        <g key={plate.label}>
+          <rect x={plate.x} y={plate.y} width={176} height={86} rx={8} stroke={INK} strokeWidth={1.5} fill="rgba(15,23,42,0.65)" />
+          <text x={plate.x + 88} y={plate.y + 68} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={13} fontFamily="Inter, sans-serif">
+            {plate.label}
+          </text>
+          {plate.mark === "build" ? (
+            <path d={`M${plate.x + 76} ${plate.y + 40} L${plate.x + 88} ${plate.y + 22} L${plate.x + 100} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.75} />
+          ) : null}
+          {plate.mark === "cobuild" ? (
+            <path d={`M${plate.x + 70} ${plate.y + 40} L${plate.x + 70} ${plate.y + 24} L${plate.x + 88} ${plate.y + 18} L${plate.x + 106} ${plate.y + 24} L${plate.x + 106} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.5} />
+          ) : null}
+          {plate.mark === "own" ? (
+            <rect x={plate.x + 78} y={plate.y + 20} width={20} height={20} rx={2} stroke={BLUE} strokeWidth={1.5} />
+          ) : null}
+          {plate.mark === "enable" ? (
+            <path d={`M${plate.x + 72} ${plate.y + 40} L${plate.x + 72} ${plate.y + 20} L${plate.x + 104} ${plate.y + 20} L${plate.x + 104} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.5} />
+          ) : null}
+        </g>
+      ))}
+      <line x1={16} y1={236} x2={384} y2={236} stroke={BLUE} strokeWidth={1.5} />
     </Frame>
   );
 }
