@@ -26,7 +26,7 @@ export function LegalNav() {
   }, []);
 
   return (
-    <nav aria-label="On this page" className="sticky top-16 z-30 mt-6 border-b border-slate-800 bg-slate-950/95 backdrop-blur lg:top-20">
+    <nav aria-label="On this page" className="mt-6 border-b border-slate-800">
       <ul className="flex gap-1 overflow-x-auto py-2">
         {PARTS.map((part) => {
           const on = current === part.id;
