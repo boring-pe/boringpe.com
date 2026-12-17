@@ -11,7 +11,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="impact-marrow">
-      <PageHero art={<ImpactIllustration className="w-full h-auto" />} title="Impact Marrow" lead={c.impactTagline} />
+      <PageHero art={<ImpactIllustration className="w-full h-auto" />} title="Impact Marrow" lead={c.impactTagline} rule={false} />
     </div>
   );
 }

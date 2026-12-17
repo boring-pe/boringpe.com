@@ -12,6 +12,7 @@ export default function Page() {
         title="Boring Marrow"
         lead="We Do Business by Powering the Business Stack."
         art={<FrameworkIllustration className="h-auto w-full" />}
+        rule={false}
       />
     </div>
   );
