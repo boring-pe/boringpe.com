@@ -7,6 +7,7 @@ export function seeAlso(c: Record<string, string>, except: string) {
     { href: "/build", label: "Build", note: firstSentence(c.buildBody) },
     { href: "/co-build", label: "Co-Build", note: firstSentence(c.coBuildBody) },
     { href: "/own", label: "Own", note: firstSentence(c.ownBody) },
+    { href: "/enable", label: "Enable", note: firstSentence(c.enableBody) },
     { href: "/boring-marrow", label: "Boring Marrow", note: firstSentence(c.stackBody) },
     { href: "/impact-marrow", label: "Impact Marrow", note: c.impactTagline },
     { href: "/about", label: "About Us", note: firstSentence(c.aboutBody) },

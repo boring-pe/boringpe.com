@@ -16,7 +16,7 @@ export default async function Page() {
         art={<BuildIllustration className="w-full h-auto" />}
         title="Build"
         lead={c.buildBody}
-        body="Build is where Boring PE starts businesses of its own: companies that do necessary work well, earn from the start and keep earning."
+        body="Build is part of Boring Marrow. It is where Boring PE starts businesses of its own: companies that do necessary work well, earn from the start and keep earning."
       />
       <Rail title="What we build" intro="The backbone of the economy, not the next trend.">
         <Points

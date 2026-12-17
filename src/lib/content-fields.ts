@@ -37,17 +37,17 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         label: "Framework intro",
         max: 300,
         multiline: true,
-        default: "Three separate activities of Boring PE: Build, Co-Build and Own. Boring Marrow manages and operates them inside the firm. They are not mixed with each other.",
+        default: "Boring PE is a private enterprise with two sides: Boring Marrow, the business, and Impact Marrow, the social side. Build, Co-Build, Own and Enable are parts of Boring Marrow.",
       },
-      { key: "buildBody", label: "Build, part of Boring PE", max: 300, multiline: true, default: "Boring PE builds businesses on its own. Build is not part of Boring Marrow." },
-      { key: "coBuildBody", label: "Co-Build, part of Boring PE", max: 300, multiline: true, default: "Boring PE co-builds with partners. Co-Build is separate from Build and from Own." },
-      { key: "ownBody", label: "Own, part of Boring PE", max: 300, multiline: true, default: "Boring PE takes ownership and holds business interests. Own is separate from Build and from Co-Build." },
+      { key: "buildBody", label: "Build, part of Boring Marrow", max: 300, multiline: true, default: "Build is part of Boring Marrow. Boring PE starts businesses of its own. Build is separate from Co-Build, Own and Enable." },
+      { key: "coBuildBody", label: "Co-Build, part of Boring Marrow", max: 300, multiline: true, default: "Co-Build is part of Boring Marrow. Boring PE builds with partners. It is separate from Build, Own and Enable." },
+      { key: "ownBody", label: "Own, part of Boring Marrow", max: 300, multiline: true, default: "Own is part of Boring Marrow. Boring PE holds ownership interests. It is separate from Build, Co-Build and Enable." },
       {
         key: "enableBody",
-        label: "Enable (internal description, not shown on the public site)",
+        label: "Enable, part of Boring Marrow",
         max: 300,
         multiline: true,
-        default: "Enable is Boring Marrow. It helps for-profit businesses and non-profits, and it manages and operates Build, Co-Build and Own inside Boring PE.",
+        default: "Enable is part of Boring Marrow. It helps for-profit businesses and non-profits. It does not replace Build, Co-Build or Own.",
       },
       {
         key: "stackBody",
@@ -55,7 +55,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         max: 400,
         multiline: true,
         default:
-          "Boring Marrow is Boring PE's Enable firm. It helps for-profit businesses and non-profits. Inside the firm, it manages and operates Build, Co-Build and Own.",
+          "Boring Marrow is the business of Boring PE. Build, Co-Build, Own and Enable are its four parts, kept separate from each other.",
       },
       { key: "foundersTitle", label: "Founders section title", max: 120, default: "You Built It. We Protect and Scale It." },
       {
@@ -79,7 +79,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         max: 600,
         multiline: true,
         default:
-          "The social and economic initiative beside Boring PE. It is funded through its own fund. It is not Build, Co-Build, Own, or Boring Marrow.",
+          "The social side of Boring PE. It is funded through its own fund. It is not part of Boring Marrow.",
       },
       { key: "mediaBody", label: "Media page", max: 600, multiline: true, default: "Announcements from Boring PE will be published here." },
       {
@@ -87,7 +87,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
         label: "About Us page",
         max: 800,
         multiline: true,
-        default: "Boring PE is a private enterprise. Build, Co-Build and Own are its three activities. Boring Marrow is the Enable firm: it helps for-profit businesses and non-profits, and it manages and operates those three activities inside Boring PE. Impact Marrow sits beside the firm.",
+        default: "Boring PE is a private enterprise. It has two sides. Boring Marrow is the business, made of Build, Co-Build, Own and Enable. Impact Marrow is the social side.",
       },
       { key: "contactEmail", label: "Contact email", max: 254, email: true, default: "hello@boringpe.com" },
       {

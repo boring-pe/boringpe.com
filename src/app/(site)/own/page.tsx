@@ -16,7 +16,7 @@ export default async function Page() {
         art={<OwnIllustration className="w-full h-auto" />}
         title="Own"
         lead={c.ownBody}
-        body="Own is how Boring PE holds stakes in good businesses it did not start: buying in, keeping the business steady and letting it compound."
+        body="Own is part of Boring Marrow. It is how Boring PE holds stakes in good businesses it did not start: buying in, keeping the business steady and letting it compound."
       />
       <Rail title="What we look for" intro="Four qualities, the same ones we build for.">
         <Points

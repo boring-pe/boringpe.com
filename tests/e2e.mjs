@@ -2449,7 +2449,7 @@ await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; 
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/boring-marrow", "Boring Marrow"], ["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/boring-marrow", "Boring Marrow"], ["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/enable", "Enable"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
@@ -2481,6 +2481,7 @@ await step("public site: every menu item is its own page with the shared menu an
   // Boring Marrow: the Enable practice, with a request link that preselects the topic; the old address redirects.
   await p.goto("/studio");
   await p.waitForURL(/\/boring-marrow$/);
+  await p.goto("/enable");
   assert.match(await txt(p, "#advisory"), /Consulting[\s\S]*Mentoring[\s\S]*Fees are agreed in writing/);
   assert.equal(await p.locator("[data-about-rahul]").count(), 0, "founder details stay off Boring Marrow");
   assert.doesNotMatch(await flat(p), /Rahul Mane/);

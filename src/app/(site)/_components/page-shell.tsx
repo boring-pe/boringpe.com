@@ -1,11 +1,11 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Here = "build" | "co-build" | "own" | "boring-marrow" | "impact-marrow" | "about" | "media";
+type Here = "build" | "co-build" | "own" | "enable" | "boring-marrow" | "impact-marrow" | "about" | "media";
 
 /**
- * Where a page sits in Boring PE: the three activities side by side, Boring Marrow underneath
- * them, Impact Marrow beside the firm. The current page is lit; every box links to its page.
+ * Where a page sits in Boring PE: Boring Marrow (the business) holds Build, Co-Build, Own and Enable.
+ * Impact Marrow is the social side. The current page is lit; every box links to its page.
  */
 export function StructureMap({ here }: { here: Here }) {
   const box = (key: Here, label: string, note?: string, extra = "") => {
@@ -28,16 +28,16 @@ export function StructureMap({ here }: { here: Here }) {
       <div className="flex flex-col gap-3 sm:flex-row">
         <div className="flex-1 rounded-lg border border-slate-800 p-3">
           <Link href="/about" className={`mb-3 block text-sm ${here === "about" ? "text-white" : "text-slate-300 hover:text-white"}`}>Boring PE</Link>
-          <div className="grid grid-cols-3 gap-2">
+          <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-slate-500">Boring Marrow · Business</p>
+          <div className="grid grid-cols-2 gap-2">
             {box("build", "Build")}
             {box("co-build", "Co-Build")}
             {box("own", "Own")}
+            {box("enable", "Enable")}
           </div>
-          <div aria-hidden className="mx-6 h-3 border-x border-dashed border-slate-700" />
-          {box("boring-marrow", "Boring Marrow", "Enable: for-profit and non-profit, and internal operations")}
         </div>
-        <div className="sm:w-32 sm:shrink-0 sm:self-stretch">
-          {box("impact-marrow", "Impact Marrow", "beside the firm", "sm:h-full")}
+        <div className="sm:w-36 sm:shrink-0 sm:self-stretch">
+          {box("impact-marrow", "Impact Marrow", "Social", "sm:h-full")}
         </div>
       </div>
       <figcaption className="mt-2 text-[11px] text-slate-500">Where this sits in Boring PE</figcaption>
