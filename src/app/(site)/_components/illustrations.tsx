@@ -227,41 +227,34 @@ export function ImpactIllustration({ className }: Props) {
   );
 }
 
-/** The four parts of Boring Marrow, kept separate on one framework. */
+/** Boring Marrow at the centre, the four parts kept apart on one orbit. */
 export function FrameworkIllustration({ className }: Props) {
-  const plates = [
-    { x: 16, y: 40, label: "Build", mark: "build" },
-    { x: 208, y: 40, label: "Co-Build", mark: "cobuild" },
-    { x: 16, y: 138, label: "Own", mark: "own" },
-    { x: 208, y: 138, label: "Enable", mark: "enable" },
-  ] as const;
+  const cx = 200;
+  const cy = 148;
   return (
-    <Frame className={className} viewBox="0 0 400 250">
-      <text x={200} y={18} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={12} fontFamily="Inter, sans-serif">
+    <Frame className={className} viewBox="0 0 400 280">
+      <text x={cx} y={18} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={12} fontFamily="Inter, sans-serif">
         Boring Business Building Framework
       </text>
-      <line x1={16} y1={28} x2={384} y2={28} stroke={FAINT} strokeWidth={1} />
-      {plates.map((plate) => (
-        <g key={plate.label}>
-          <rect x={plate.x} y={plate.y} width={176} height={86} rx={8} stroke={INK} strokeWidth={1.5} fill="rgba(15,23,42,0.65)" />
-          <text x={plate.x + 88} y={plate.y + 68} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={13} fontFamily="Inter, sans-serif">
-            {plate.label}
+      <ellipse cx={cx} cy={cy} rx={108} ry={74} stroke={BLUE} strokeWidth={1.25} strokeDasharray="4 7" fill="none" />
+      <ellipse cx={cx} cy={cy} rx={78} ry={52} stroke={FAINT} strokeWidth={1} />
+      <circle cx={cx} cy={cy} r={30} stroke={BLUE} strokeWidth={1.5} fill={WASH} />
+      <text x={cx} y={cy + 4} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={11} fontFamily="Inter, sans-serif">
+        Marrow
+      </text>
+      {[
+        { x: cx, y: cy - 74, label: "Build", anchor: "middle" as const, lx: cx, ly: cy - 88 },
+        { x: cx + 108, y: cy, label: "Co-Build", anchor: "start" as const, lx: cx + 120, ly: cy + 4 },
+        { x: cx, y: cy + 74, label: "Own", anchor: "middle" as const, lx: cx, ly: cy + 96 },
+        { x: cx - 108, y: cy, label: "Enable", anchor: "end" as const, lx: cx - 120, ly: cy + 4 },
+      ].map((node) => (
+        <g key={node.label}>
+          <circle cx={node.x} cy={node.y} r={5} fill={BLUE} />
+          <text x={node.lx} y={node.ly} textAnchor={node.anchor} fill={LIGHT} stroke="none" fontSize={13} fontFamily="Inter, sans-serif">
+            {node.label}
           </text>
-          {plate.mark === "build" ? (
-            <path d={`M${plate.x + 76} ${plate.y + 40} L${plate.x + 88} ${plate.y + 22} L${plate.x + 100} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.75} />
-          ) : null}
-          {plate.mark === "cobuild" ? (
-            <path d={`M${plate.x + 70} ${plate.y + 40} L${plate.x + 70} ${plate.y + 24} L${plate.x + 88} ${plate.y + 18} L${plate.x + 106} ${plate.y + 24} L${plate.x + 106} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.5} />
-          ) : null}
-          {plate.mark === "own" ? (
-            <rect x={plate.x + 78} y={plate.y + 20} width={20} height={20} rx={2} stroke={BLUE} strokeWidth={1.5} />
-          ) : null}
-          {plate.mark === "enable" ? (
-            <path d={`M${plate.x + 72} ${plate.y + 40} L${plate.x + 72} ${plate.y + 20} L${plate.x + 104} ${plate.y + 20} L${plate.x + 104} ${plate.y + 40}`} stroke={BLUE} strokeWidth={1.5} />
-          ) : null}
         </g>
       ))}
-      <line x1={16} y1={236} x2={384} y2={236} stroke={BLUE} strokeWidth={1.5} />
     </Frame>
   );
 }
