@@ -8,12 +8,11 @@ export const generateMetadata = () => pageMeta("Boring Marrow", "/boring-marrow"
 export default function Page() {
   return (
     <div data-page="boring-marrow">
-      <PageHero title="Boring Marrow" lead="We Power and Do Business" />
-      <section className="border-b border-slate-800 px-6">
-        <div className="mx-auto max-w-6xl py-14 md:py-20">
-          <FrameworkIllustration className="h-auto w-full max-w-xl" />
-        </div>
-      </section>
+      <PageHero
+        title="Boring Marrow"
+        lead="We Power and Do Business"
+        art={<FrameworkIllustration className="h-auto w-full" />}
+      />
     </div>
   );
 }
