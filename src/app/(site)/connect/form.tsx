@@ -22,10 +22,10 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
   const topic = subject === "Founder advisory" ? "Boring Marrow" : subject;
 
   return (
-    <div className="mx-auto grid w-full max-w-7xl overflow-hidden rounded-3xl border border-slate-800 md:grid-cols-[minmax(16rem,0.85fr)_1.15fr] md:items-stretch">
-      <aside className="relative bg-slate-900 px-8 py-10 text-white sm:px-10 md:py-12">
+    <div className="mx-auto grid w-full max-w-6xl overflow-hidden rounded-2xl border border-slate-800 md:grid-cols-[minmax(14rem,0.8fr)_1.2fr]">
+      <aside className="relative bg-slate-900 px-6 py-8 text-white sm:px-8">
         <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">Contact us</p>
-        <h1 className="mt-3 text-4xl tracking-tight sm:text-5xl">Let’s talk</h1>
+        <h1 className="mt-3 text-3xl tracking-tight sm:text-4xl">Let’s talk</h1>
         <div className="mt-4 h-px w-16 bg-blue-500" />
         <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300">
           A question about Boring PE, Boring Marrow or Impact Marrow. Write, and it comes straight here.
@@ -41,7 +41,7 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
         <div className="pointer-events-none absolute -bottom-6 left-8 h-32 w-32 rounded-full border border-slate-700/60" />
       </aside>
 
-      <div className="bg-[#f6f3ec] px-8 py-10 text-slate-900 sm:px-10 md:py-12">
+      <div className="bg-[#f6f3ec] px-6 py-8 text-slate-900 sm:px-8">
         {state?.ok ? (
           <div>
             <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">Send a message</p>

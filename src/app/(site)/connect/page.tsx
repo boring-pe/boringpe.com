@@ -11,7 +11,7 @@ export default async function ConnectPage({ searchParams }: { searchParams: Prom
   const { topic } = await searchParams;
   const c = await getSiteContent("boringpe");
   return (
-    <section className="px-6 pt-24 pb-16 lg:pt-28 lg:pb-20">
+    <section className="px-6 pt-24 pb-14 lg:pt-28">
       <ConnectForm email={c.contactEmail} subject={topic} />
     </section>
   );
