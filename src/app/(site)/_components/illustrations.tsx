@@ -203,26 +203,27 @@ export function AdvisoryIllustration({ className }: Props) {
   );
 }
 
-/** Impact Marrow: a tree beside the firm whose roots reach out under a row of homes. */
+/** Impact Marrow: people on shared ground, joined, with progress rising above them. */
 export function ImpactIllustration({ className }: Props) {
   return (
     <Frame className={className}>
-      <line x1={24} y1={200} x2={376} y2={200} stroke={FAINT} strokeWidth={1.5} />
-      {/* canopy */}
-      {[[200, 92, 54, WASH], [156, 116, 34, "none"], [246, 112, 38, "none"], [200, 54, 30, "none"]].map(([cx, cy, r, f], i) => (
-        <circle key={i} cx={cx as number} cy={cy as number} r={r as number} stroke={INK} strokeWidth={1.5} fill={f as string} />
-      ))}
-      <path d="M200 200 L200 120 M200 150 L176 126 M200 140 L226 118" stroke={INK} strokeWidth={2} />
-      {/* roots, the marrow */}
-      <path d="M200 200 C 192 222, 150 226, 96 246 M200 200 C 208 224, 252 228, 306 246 M200 200 C 198 230, 186 250, 170 272 M200 200 C 204 232, 218 250, 236 272 M200 200 C 190 214, 120 214, 60 222 M200 200 C 212 214, 284 214, 342 222" stroke={BLUE} strokeWidth={1.75} />
-      {/* homes and workshops above the roots */}
-      {[52, 92, 300, 340].map((x) => (
-        <g key={x}>
-          <path d={`M${x - 14} 200 L${x - 14} 182 L${x} 170 L${x + 14} 182 L${x + 14} 200`} stroke={SOFT} strokeWidth={1.25} fill="rgba(15,23,42,0.85)" />
-          <rect x={x - 4} y={188} width={8} height={12} stroke={SOFT} strokeWidth={1} />
-        </g>
-      ))}
-      {[[96, 246], [306, 246], [170, 272], [236, 272], [60, 222], [342, 222]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={BLUE} />)}
+      <Ground y={220} />
+      <path d="M36 150 C 110 36, 290 36, 364 150" stroke={BLUE} strokeWidth={1.75} />
+      <path d="M64 162 C 130 72, 270 72, 336 162" stroke={FAINT} strokeWidth={1.25} />
+      {[118, 200, 282].map((x, i) => {
+        const lift = i === 1 ? 10 : 0;
+        return (
+          <g key={x}>
+            <circle cx={x} cy={118 - lift} r={12} stroke={i === 1 ? BLUE : INK} strokeWidth={1.5} fill={i === 1 ? WASH : "rgba(15,23,42,0.92)"} />
+            <path d={`M${x} ${130 - lift} L${x} 188`} stroke={INK} strokeWidth={1.75} />
+            <path d={`M${x - 18} ${158 - lift / 2} L${x + 18} ${158 - lift / 2}`} stroke={SOFT} strokeWidth={1.5} />
+            <path d={`M${x} 188 L${x - 14} 220 M${x} 188 L${x + 14} 220`} stroke={INK} strokeWidth={1.5} />
+          </g>
+        );
+      })}
+      <path d="M136 153 L164 153 M236 153 L264 153" stroke={BLUE} strokeWidth={1.75} />
+      <path d="M118 220 C 150 258, 174 258, 200 220 C 226 258, 250 258, 282 220" stroke={BLUE} strokeWidth={1.5} />
+      <circle cx={200} cy={252} r={4} fill={BLUE} />
     </Frame>
   );
 }

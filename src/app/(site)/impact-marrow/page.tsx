@@ -1,4 +1,5 @@
 import { getSiteContent } from "@/lib/content";
+import { ImpactIllustration } from "../_components/illustrations";
 import { PageHero } from "../_components/page-shell";
 import { pageMeta } from "../_components/meta";
 
@@ -10,7 +11,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="impact-marrow">
-      <PageHero title="Impact Marrow" lead={c.impactTagline} />
+      <PageHero art={<ImpactIllustration className="w-full h-auto" />} title="Impact Marrow" lead={c.impactTagline} />
     </div>
   );
 }
