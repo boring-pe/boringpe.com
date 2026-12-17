@@ -10,6 +10,7 @@ export default async function Home() {
     <div data-page="home">
       <section id="top" className="scroll-mt-24 px-6 pt-32 pb-12 md:pt-48 md:pb-16">
         <div className="mx-auto max-w-4xl text-center">
+          <p className="mb-5 text-sm font-medium tracking-wide text-slate-400">{c.badge}</p>
           <h1 className="text-5xl font-bold leading-tight tracking-tight text-white md:text-7xl">
             {c.headlineLead} <span className="text-blue-500">{c.headlineAccent}</span>
           </h1>
