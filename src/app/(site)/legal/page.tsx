@@ -50,7 +50,7 @@ export default async function LegalPage() {
             <p className="mt-2 text-slate-400">What is kept, why, and for how long.</p>
             <div className="mt-6">
               <Point title="Who decides">Boring PE decides why and how personal data on this site and in the portal is used. Write to {mail}.</Point>
-              <Point title="Connect with Us">Name, organisation, email, phone, topic, note, and the time you chose, only so Boring PE can reply and keep a record. A tick for WhatsApp means that number may be used for the same conversation.</Point>
+              <Point title="Connect with Us">Name, email, an optional subject and the message, only so Boring PE can reply and keep a record.</Point>
               <Point title="Portal and KYC">The portal keeps the email, name, and role of people Boring PE has invited. KYC keeps only what a person agrees to share, and only the last four digits of an Aadhaar number.</Point>
               <Point title="What we do not do">The data is not sold and it is not used to advertise. The site is not for anyone under 18. There is a sign-in cookie and no advertising cookie. Hosting may process data outside India.</Point>
               <Point title="How long">A public form is kept only after you tick the box. Connect records are erased when the conversation is finished and nothing else requires them to be kept, or sooner if you ask and the law allows it.</Point>

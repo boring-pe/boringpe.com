@@ -16,7 +16,7 @@ const back = (notice: string) => {
 
 async function held(email: string) {
   const sql = await getSql();
-  const connect = await sql.query<{ name: string; organisation: string; phone: string; topic: string; note: string; slot_at: Date; whatsapp: boolean; consent_at: Date | null; consent_version: string | null }>(
+  const connect = await sql.query<{ name: string; organisation: string | null; phone: string | null; topic: string | null; note: string; slot_at: Date | null; whatsapp: boolean; consent_at: Date | null; consent_version: string | null }>(
     `select name, organisation, phone, topic, note, slot_at, whatsapp, consent_at, consent_version
      from connect_requests where lower(email) = lower($1) order by created_at`,
     [email],
@@ -31,11 +31,11 @@ async function held(email: string) {
 function pack(email: string, rows: Awaited<ReturnType<typeof held>>): string {
   const connect: HeldConnect[] = rows.connect.map((row) => ({
     name: row.name,
-    organisation: row.organisation,
-    phone: row.phone,
-    topic: row.topic,
+    organisation: row.organisation ?? "",
+    phone: row.phone ?? "",
+    topic: row.topic ?? "",
     note: row.note,
-    slot: new Date(row.slot_at).toISOString().slice(0, 16).replace("T", " "),
+    slot: row.slot_at ? new Date(row.slot_at).toISOString().slice(0, 16).replace("T", " ") : "",
     whatsapp: row.whatsapp,
     consent: row.consent_at ? `${row.consent_version ?? "recorded"} on ${new Date(row.consent_at).toISOString().slice(0, 10)}` : "not recorded",
   }));

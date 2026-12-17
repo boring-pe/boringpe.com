@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
+import { getSiteContent } from "@/lib/content";
 import { ConnectForm } from "./form";
 
 export const metadata: Metadata = {
   title: "Connect with Us | Boring PE",
-  description: "Pick a time to talk with Boring PE about Build, Co-Build, Own, Boring Marrow or Impact Marrow.",
+  description: "Send a message to Boring PE.",
 };
 
 export default async function ConnectPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const { topic } = await searchParams;
+  const c = await getSiteContent("boringpe");
   return (
-    <section className="px-6 pt-28 pb-20">
-      <div className="mx-auto w-full max-w-xl">
-        <h1 className="text-3xl font-bold tracking-tight text-white">Connect with Us</h1>
-        <p className="mt-2 mb-8 text-base text-slate-400">A conversation with Boring PE. Pick a time, then tell us who you are.</p>
-        <ConnectForm topic={topic} />
-      </div>
+    <section className="px-6 pt-24 pb-16 lg:pt-28">
+      <ConnectForm email={c.contactEmail} subject={topic} />
     </section>
   );
 }

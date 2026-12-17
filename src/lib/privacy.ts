@@ -2,7 +2,7 @@
 export const NOTICE_VERSION = "2026-12-17";
 
 export const CONSENT_TEXT =
-  "I agree that Boring PE may keep my name, organisation, email and phone, and the note I write, only to reply to this request and keep a record of it. If I tick WhatsApp, Boring PE may message that number about this request. I can withdraw this from the Legal page.";
+  "I agree that Boring PE may keep my name, email, subject and message, only to reply and keep a record of it. I can withdraw this from the Legal page.";
 
 export const RIGHTS = [
   { id: "access", label: "See what you hold about me" },
@@ -37,7 +37,8 @@ export function accessText(connect: HeldConnect[], seat: string | null): string 
   else {
     lines.push("Connect with Us:");
     for (const row of connect) {
-      lines.push(`- ${row.slot}: ${row.name}, ${row.organisation}, ${row.phone}, topic ${row.topic}${row.whatsapp ? ", WhatsApp allowed" : ""}. Consent ${row.consent}.`);
+      const who = [row.name, row.organisation, row.phone].filter(Boolean).join(", ");
+      lines.push(`- ${row.slot ? `${row.slot}: ` : ""}${who}${row.topic ? `, topic ${row.topic}` : ""}${row.whatsapp ? ", WhatsApp allowed" : ""}. Consent ${row.consent}.`);
       if (row.note) lines.push(`  Note: ${row.note}`);
     }
   }

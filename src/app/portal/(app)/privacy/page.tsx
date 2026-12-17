@@ -25,7 +25,7 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
   );
   const emails = [...new Set(open.map((row) => row.email.toLowerCase()))];
   const connect = emails.length
-    ? await sql.query<{ email: string; name: string; organisation: string; phone: string; topic: string; note: string; slot_at: Date; whatsapp: boolean; consent_at: Date | null; consent_version: string | null }>(
+    ? await sql.query<{ email: string; name: string; organisation: string | null; phone: string | null; topic: string | null; note: string; slot_at: Date | null; whatsapp: boolean; consent_at: Date | null; consent_version: string | null }>(
         `select email, name, organisation, phone, topic, note, slot_at, whatsapp, consent_at, consent_version
          from connect_requests where lower(email) = any($1::text[]) order by created_at`,
         [emails],
@@ -60,11 +60,11 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
               const seat = seats.find((item) => item.email.toLowerCase() === row.email.toLowerCase()) ?? null;
               const held: HeldConnect[] = rows.map((item) => ({
                 name: item.name,
-                organisation: item.organisation,
-                phone: item.phone,
-                topic: item.topic,
+                organisation: item.organisation ?? "",
+                phone: item.phone ?? "",
+                topic: item.topic ?? "",
                 note: item.note,
-                slot: new Date(item.slot_at).toISOString().slice(0, 16).replace("T", " "),
+                slot: item.slot_at ? new Date(item.slot_at).toISOString().slice(0, 16).replace("T", " ") : "",
                 whatsapp: item.whatsapp,
                 consent: item.consent_at ? `${item.consent_version ?? "recorded"} on ${new Date(item.consent_at).toISOString().slice(0, 10)}` : "not recorded",
               }));
