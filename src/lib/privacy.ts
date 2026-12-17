@@ -1,5 +1,5 @@
 /** The notice people agree to. Bump the version when the wording changes. */
-export const NOTICE_VERSION = "2026-12-13";
+export const NOTICE_VERSION = "2026-12-17";
 
 export const CONSENT_TEXT =
   "I agree that Boring PE may keep my name, organisation, email and phone, and the note I write, only to reply to this request and keep a record of it. If I tick WhatsApp, Boring PE may message that number about this request. I can withdraw this from the Legal page.";
