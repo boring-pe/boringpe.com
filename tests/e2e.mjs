@@ -2449,7 +2449,7 @@ await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; 
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/boring-marrow", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/boring-marrow", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
@@ -2464,8 +2464,8 @@ await step("public site: every menu item is its own page with the shared menu an
   }
   // On a laptop every page is in the bar; on a phone the menu opens, closes on Escape and after a choice.
   await p.setViewportSize({ width: 1100, height: 800 });
-  await p.goto("/about");
-  assert.ok(await p.locator('nav[aria-label="Site"] ul[data-bar] a[href="/about"]').isVisible(), "links in the bar at laptop width");
+  await p.goto("/media");
+  assert.ok(await p.locator('nav[aria-label="Site"] ul[data-bar] a[href="/media"]').isVisible(), "links in the bar at laptop width");
   await p.setViewportSize({ width: 390, height: 800 });
   const button = p.locator('nav[aria-label="Site"] button[aria-controls="site-menu"]');
   await button.click();

@@ -6,6 +6,5 @@ export function seeAlso(c: Record<string, string>, except: string) {
   return [
     { href: "/boring-marrow", label: "Boring Marrow", note: firstSentence(c.stackBody) },
     { href: "/impact-marrow", label: "Impact Marrow", note: c.impactTagline },
-    { href: "/about", label: "About Us", note: firstSentence(c.aboutBody) },
   ].filter((x) => x.href !== except).slice(0, 3);
 }

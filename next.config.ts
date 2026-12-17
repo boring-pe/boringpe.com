@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       { source: "/co-build", destination: "/boring-marrow", permanent: true },
       { source: "/own", destination: "/boring-marrow", permanent: true },
       { source: "/enable", destination: "/boring-marrow", permanent: true },
+      { source: "/about", destination: "/", permanent: true },
       { source: "/portal/verticals/studio", destination: "/portal/verticals/stack", permanent: true },
     ];
   },

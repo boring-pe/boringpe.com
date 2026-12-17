@@ -32,7 +32,6 @@ export function buildLlmsTxt(c: Record<string, string>, base = SITE_URL): string
     "## Related",
     "",
     `- [Impact Marrow](${base}/impact-marrow): ${line(c.impactTagline)}. ${line(c.impactBody)}`,
-    `- [About Boring PE](${base}/about): ${line(c.aboutBody)}`,
     "",
     "## Optional",
     "",

@@ -9,8 +9,8 @@ test("llms.txt follows the format: a title, a summary, then sections of links", 
   assert.equal(lines[0], "# Boring PE");
   assert.match(lines[2], /^> Boring PE is a private enterprise/);
   for (const h of ["## How Boring PE works", "## For founders", "## Related", "## Optional"]) assert.ok(lines.includes(h), h);
-  for (const a of ["boring-marrow", "impact-marrow", "media", "about"]) assert.ok(txt.includes(`](https://boringpe.com/${a})`), a);
-  assert.doesNotMatch(txt, /boringpe\.com\/(build|co-build|own|enable)\)/);
+  for (const a of ["boring-marrow", "impact-marrow", "media"]) assert.ok(txt.includes(`](https://boringpe.com/${a})`), a);
+  assert.doesNotMatch(txt, /boringpe\.com\/(build|co-build|own|enable|about)\)/);
   assert.match(txt, /mailto:hello@boringpe\.com/);
   assert.doesNotMatch(txt, /\n\n\n/);
 });

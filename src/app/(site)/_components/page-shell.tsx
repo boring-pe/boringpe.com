@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Here = "boring-marrow" | "impact-marrow" | "about" | "media";
+type Here = "boring-marrow" | "impact-marrow" | "media";
 
 /**
  * Where a page sits in Boring PE. Boring Marrow is the business. Impact Marrow is the social side.
  * Build, Co-Build, Own and Enable are named inside Boring Marrow. They are not their own pages.
  */
 export function StructureMap({ here }: { here: Here }) {
-  const on = (key: Here) => here === key || (here === "about" && key === "boring-marrow");
+  const on = (key: Here) => here === key;
   const box = (key: Here, href: string, label: string, note?: string, extra = "") => (
     <Link
       href={href}
