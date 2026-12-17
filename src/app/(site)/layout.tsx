@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { Building2 } from "lucide-react";
 import { getSiteContent } from "@/lib/content";
 import { SiteNav } from "./_components/site-nav";
@@ -11,24 +10,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteNav />
       <main className="flex-1">{children}</main>
       <footer className="py-16 px-6 bg-slate-950 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-12">
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <Building2 className="w-6 h-6 text-blue-500" />
-              <span className="text-lg font-bold text-white">BORING PE</span>
-            </div>
-            <p className="text-justify text-slate-500 text-sm max-w-sm mb-6">{c.footerTagline}</p>
-            <p className="text-justify text-slate-600 text-xs">
-              © {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.
-            </p>
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-2 mb-4">
+            <Building2 className="w-6 h-6 text-blue-500" />
+            <span className="text-lg font-bold text-white">BORING PE</span>
           </div>
-          <div>
-            <ul className="space-y-3 text-sm text-slate-400">
-              <li><Link href="/career" className="hover:text-white transition-colors">Career</Link></li>
-              <li><Link href="/legal" className="hover:text-white transition-colors">Legal</Link></li>
-              <li><a href="https://portal.boringpe.com" className="hover:text-white transition-colors">Portal Login</a></li>
-            </ul>
-          </div>
+          <p className="text-justify text-slate-500 text-sm max-w-sm mb-6">{c.footerTagline}</p>
+          <p className="text-justify text-slate-600 text-xs">
+            © {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.
+          </p>
         </div>
       </footer>
     </div>
