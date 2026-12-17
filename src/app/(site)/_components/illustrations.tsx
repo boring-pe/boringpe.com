@@ -203,16 +203,30 @@ export function AdvisoryIllustration({ className }: Props) {
   );
 }
 
-/** Impact Marrow: a tree beside the firm whose roots reach out under a row of homes. */
+/** Impact Marrow: a banyan whose canopy and aerial roots stand over a row of homes. */
 export function ImpactIllustration({ className }: Props) {
   return (
     <Frame className={className}>
       <line x1={24} y1={200} x2={376} y2={200} stroke={FAINT} strokeWidth={1.5} />
-      {/* canopy */}
-      {[[200, 92, 54, WASH], [156, 116, 34, "none"], [246, 112, 38, "none"], [200, 54, 30, "none"]].map(([cx, cy, r, f], i) => (
-        <circle key={i} cx={cx as number} cy={cy as number} r={r as number} stroke={INK} strokeWidth={1.5} fill={f as string} />
+      {/* wide banyan canopy */}
+      {[
+        [200, 78, 132, 46, WASH, BLUE],
+        [78, 96, 52, 28, "rgba(15,23,42,0.55)", INK],
+        [322, 96, 52, 28, "rgba(15,23,42,0.55)", INK],
+        [148, 52, 40, 22, "none", INK],
+        [254, 50, 42, 22, "none", INK],
+      ].map(([cx, cy, rx, ry, fill, stroke], i) => (
+        <ellipse key={i} cx={cx as number} cy={cy as number} rx={rx as number} ry={ry as number} stroke={stroke as string} strokeWidth={1.5} fill={fill as string} />
       ))}
-      <path d="M200 200 L200 120 M200 150 L176 126 M200 140 L226 118" stroke={INK} strokeWidth={2} />
+      {/* main trunk */}
+      <path d="M186 118 C 180 150, 174 176, 168 200 L232 200 C 226 176, 220 150, 214 118" stroke={INK} strokeWidth={1.75} fill="rgba(15,23,42,0.92)" />
+      <path d="M196 124 C 150 112, 96 108, 52 118" stroke={INK} strokeWidth={1.5} />
+      <path d="M204 124 C 250 112, 304 108, 348 118" stroke={INK} strokeWidth={1.5} />
+      {/* aerial roots that have reached the ground */}
+      <path d="M132 108 C 126 140, 122 170, 128 200" stroke={BLUE} strokeWidth={1.5} />
+      <path d="M268 108 C 274 140, 278 170, 272 200" stroke={BLUE} strokeWidth={1.5} />
+      <path d="M96 112 L92 158" stroke={BLUE} strokeWidth={1.25} />
+      <path d="M304 112 L308 158" stroke={BLUE} strokeWidth={1.25} />
       {/* roots, the marrow */}
       <path d="M200 200 C 192 222, 150 226, 96 246 M200 200 C 208 224, 252 228, 306 246 M200 200 C 198 230, 186 250, 170 272 M200 200 C 204 232, 218 250, 236 272 M200 200 C 190 214, 120 214, 60 222 M200 200 C 212 214, 284 214, 342 222" stroke={BLUE} strokeWidth={1.75} />
       {/* homes and workshops above the roots */}
