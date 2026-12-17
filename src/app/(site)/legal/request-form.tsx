@@ -10,7 +10,7 @@ const field = "mt-1.5 w-full rounded-md border border-slate-700 bg-slate-950 px-
 function Send() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="h-12 w-full rounded-md bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60 sm:w-auto">
+    <button type="submit" disabled={pending} className="h-12 w-full rounded-md bg-blue-600 px-5 text-sm font-semibold text-white hover:bg-blue-500 disabled:opacity-60">
       {pending ? "Sending…" : "Send the request"}
     </button>
   );
