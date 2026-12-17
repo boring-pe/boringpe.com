@@ -59,9 +59,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
         ) : mode === "contact" ? (
           <form action={async (data) => setState(await submitConnect(state, data))} data-topic={topic} key="contact">
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">Contact Us</p>
-            <p className="mt-1 text-sm text-slate-600">It goes straight to Boring PE.</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold tracking-[0.14em] text-slate-600">
                 Full name <span className="text-blue-700">*</span>
                 <input name="name" required maxLength={120} autoComplete="name" className={input} />
