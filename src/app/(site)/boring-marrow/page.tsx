@@ -10,7 +10,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="boring-marrow">
-      <PageHero title="Boring Marrow" lead="We Power Business Stack" />
+      <PageHero title="Boring Marrow" lead="We Power and Do Business" />
       <section className="border-b border-slate-800 px-6">
         <div className="mx-auto max-w-6xl py-14 md:py-20">
           <FrameworkIllustration className="mb-10 h-auto w-full max-w-xl" />
