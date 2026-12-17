@@ -227,6 +227,39 @@ export function ImpactIllustration({ className }: Props) {
   );
 }
 
+/** The four parts of Boring Marrow, kept separate on one framework. */
+export function FrameworkIllustration({ className }: Props) {
+  return (
+    <Frame className={className} viewBox="0 0 400 230">
+      <text x={200} y={16} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={11} fontFamily="Inter, sans-serif">
+        Boring Business Building Framework
+      </text>
+      <line x1={28} y1={26} x2={372} y2={26} stroke={FAINT} strokeWidth={1} />
+      <Ground y={196} />
+      {/* Build: a business still being raised */}
+      <rect x={40} y={112} width={52} height={84} stroke={INK} strokeWidth={1.5} />
+      <path d="M40 112 L66 82 L92 112" stroke={INK} strokeWidth={1.5} />
+      <line x1={66} y1={82} x2={66} y2={58} stroke={BLUE} strokeWidth={1.5} />
+      <path d="M66 58 L80 66 L66 74" stroke={BLUE} strokeWidth={1.25} fill={WASH} />
+      <text x={66} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Build</text>
+      {/* Co-Build: two parties meeting on one beam */}
+      <rect x={124} y={128} width={26} height={68} stroke={INK} strokeWidth={1.5} />
+      <rect x={162} y={116} width={26} height={80} stroke={INK} strokeWidth={1.5} />
+      <path d="M150 128 L150 96 L188 80 L188 116" stroke={BLUE} strokeWidth={1.5} />
+      <text x={156} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Co-Build</text>
+      {/* Own: a finished holding, kept */}
+      <rect x={220} y={100} width={52} height={96} stroke={INK} strokeWidth={1.5} fill="rgba(15,23,42,0.92)" />
+      <path d="M220 100 L246 74 L272 100" stroke={INK} strokeWidth={1.5} />
+      <rect x={238} y={132} width={16} height={22} stroke={BLUE} strokeWidth={1.25} />
+      <text x={246} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Own</text>
+      {/* Enable: an open support, not a business of its own */}
+      <path d="M310 196 L310 108 L362 108 L362 196" stroke={INK} strokeWidth={1.5} />
+      <path d="M310 140 L362 164 M362 140 L310 164" stroke={BLUE} strokeWidth={1.25} />
+      <text x={336} y={214} textAnchor="middle" fill={SOFT} stroke="none" fontSize={10} fontFamily="Inter, sans-serif">Enable</text>
+    </Frame>
+  );
+}
+
 /** Media: a stack of printed announcements with a signal going out. */
 export function MediaIllustration({ className }: Props) {
   return (

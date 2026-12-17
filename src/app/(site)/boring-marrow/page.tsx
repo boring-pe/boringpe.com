@@ -1,4 +1,5 @@
 import { getSiteContent } from "@/lib/content";
+import { FrameworkIllustration } from "../_components/illustrations";
 import { PageHero, Points, Rail } from "../_components/page-shell";
 import { pageMeta } from "../_components/meta";
 
@@ -11,6 +12,7 @@ export default async function Page() {
     <div data-page="boring-marrow">
       <PageHero title="Boring Marrow" />
       <Rail title="Four parts" intro="They belong to Boring Marrow. They are not separate public pages.">
+        <FrameworkIllustration className="mb-10 h-auto w-full max-w-xl" />
         <Points
           items={[
             { title: "Build", body: c.buildBody },
