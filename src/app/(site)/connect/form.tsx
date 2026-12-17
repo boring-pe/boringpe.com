@@ -22,10 +22,10 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
   const topic = subject === "Founder advisory" ? "Boring Marrow" : subject;
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl overflow-hidden rounded-2xl border border-slate-800 md:grid-cols-[minmax(14rem,0.8fr)_1.2fr]">
+    <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-800 md:grid-cols-[minmax(12rem,0.78fr)_1.22fr]">
       <aside className="relative bg-slate-900 px-6 py-8 text-white sm:px-8">
         <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">Contact us</p>
-        <h1 className="mt-3 text-3xl tracking-tight sm:text-4xl">Let’s talk</h1>
+        <h1 className="mt-3 text-3xl tracking-tight">Let’s talk</h1>
         <div className="mt-4 h-px w-16 bg-blue-500" />
         <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300">
           A question about Boring PE, Boring Marrow or Impact Marrow. Write, and it comes straight here.
@@ -67,7 +67,7 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
             </label>
             <label className="mt-5 block text-xs font-semibold tracking-[0.14em] text-slate-600">
               Message <span className="text-blue-700">*</span>
-              <textarea name="message" required minLength={4} maxLength={2000} rows={6} onChange={(e) => setCount(e.target.value.length)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
+              <textarea name="message" required minLength={4} maxLength={2000} rows={5} onChange={(e) => setCount(e.target.value.length)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
               <span className="mt-1 block text-right text-xs font-normal tracking-normal text-slate-400">{count} / 2000</span>
             </label>
             <label className="mt-2 flex items-start gap-2 text-sm font-normal normal-case tracking-normal text-slate-600">
