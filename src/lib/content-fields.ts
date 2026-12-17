@@ -93,10 +93,10 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
       {
         key: "footerTagline",
         label: "Footer line",
-        max: 200,
+        max: 320,
         multiline: true,
         default:
-          "A private enterprise that builds, co-builds, enables, grows, invests in and acquires profitable, scalable and sustainable businesses, investable and commercial projects.",
+          "A private enterprise that builds, co-builds, enables, grows, invests in and acquires profitable, scalable and sustainable businesses, investable and commercial projects through Boring Marrow and non-profit activities through Impact Marrow.",
       },
     ],
   },
