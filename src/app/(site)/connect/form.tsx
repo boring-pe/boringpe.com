@@ -83,7 +83,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
               <span>{CONSENT_TEXT} <a href="/legal#privacy" className="underline underline-offset-4">Privacy policy</a>.</span>
             </label>
             {state && !state.ok ? <p className="mt-3 text-sm text-red-700" role="alert">{state.error}</p> : null}
-            <div className="mt-4"><SendButton label="Send message" /></div>
+            <div className="mt-4 flex justify-center"><SendButton label="Submit" /></div>
           </form>
         ) : (
           <form
@@ -118,7 +118,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
               <span className="mt-1 block text-right text-xs font-normal tracking-normal text-slate-400">{count} / 1000</span>
             </label>
             {state && !state.ok ? <p className="mt-3 text-sm text-red-700" role="alert">{state.error}</p> : null}
-            <div className="mt-4"><SendButton label="Send the request" /></div>
+            <div className="mt-4 flex justify-center"><SendButton label="Submit Request" /></div>
           </form>
         )}
       </div>
