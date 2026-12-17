@@ -10,14 +10,21 @@ export default async function Home() {
     <div data-page="home">
       <section id="top" className="scroll-mt-24 px-6 pt-32 pb-12 md:pt-48 md:pb-16">
         <div className="mx-auto max-w-4xl text-center">
-          <p className="mb-5 text-sm font-medium tracking-wide text-slate-400">{c.badge}</p>
+          <a
+            href="#choices"
+            className="group mb-5 inline-flex text-sm font-medium tracking-wide text-slate-400 transition duration-200 hover:-translate-y-0.5 hover:text-white focus-visible:-translate-y-0.5 focus-visible:text-white focus-visible:outline-none"
+          >
+            <span className="border-b border-transparent pb-0.5 transition-colors group-hover:border-blue-500 group-focus-visible:border-blue-500">
+              {c.badge}
+            </span>
+          </a>
           <h1 className="text-5xl font-bold leading-tight tracking-tight text-white md:text-7xl">
             {c.headlineLead} <span className="text-blue-500">{c.headlineAccent}</span>
           </h1>
         </div>
       </section>
 
-      <section className="px-6 pb-24">
+      <section id="choices" className="scroll-mt-28 px-6 pb-24">
         <div className="mx-auto flex max-w-xl flex-col justify-center gap-4 sm:flex-row">
           <Link href="/boring-marrow" className="inline-flex flex-1 items-center justify-center rounded-md bg-white px-8 py-4 text-center text-base font-semibold text-slate-950 hover:bg-slate-200">
             Boring Marrow
