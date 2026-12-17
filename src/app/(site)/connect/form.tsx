@@ -35,7 +35,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
     <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-800 md:grid-cols-[minmax(12rem,0.78fr)_1.22fr]">
       <aside className="relative bg-slate-900 px-6 py-5 text-white sm:px-7">
         <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">Connect with Us</p>
-        <h1 className="mt-2 text-2xl tracking-tight">Let’s Do Business</h1>
+        <h1 className="mt-2 text-2xl tracking-tight">Let’s Do Business.</h1>
         <div className="mt-3 h-px w-16 bg-blue-500" />
         <div className="relative z-10 mt-5 flex flex-col gap-2">
           <button type="button" onClick={() => choose("contact")} aria-pressed={mode === "contact"} className={`rounded-full px-4 py-2.5 text-left text-sm font-semibold ${mode === "contact" ? "bg-blue-600 text-white" : "border border-slate-700 text-slate-300 hover:text-white"}`}>
