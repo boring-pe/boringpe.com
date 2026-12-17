@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
-import { Send } from "lucide-react";
 import { submitConnect, type ConnectState } from "./actions";
 import { CONSENT_TEXT, RIGHTS } from "@/lib/privacy";
 import { submitPrivacyRequest } from "../legal/actions";
@@ -12,9 +11,8 @@ const input = "mt-1.5 w-full rounded-lg border border-slate-300 bg-white px-3 py
 function SendButton({ label }: { label: string }) {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" disabled={pending} className="inline-flex h-10 items-center gap-2 rounded-full bg-slate-900 px-5 text-sm font-semibold tracking-wide text-white hover:bg-slate-800 disabled:opacity-60">
+    <button type="submit" disabled={pending} className="inline-flex h-10 items-center rounded-full bg-slate-900 px-5 text-sm font-semibold tracking-wide text-white hover:bg-slate-800 disabled:opacity-60">
       {pending ? "Sending…" : label}
-      <Send className="h-4 w-4" aria-hidden />
     </button>
   );
 }
