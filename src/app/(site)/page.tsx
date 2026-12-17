@@ -18,7 +18,7 @@ export default async function Home() {
               {c.badge}
             </span>
           </a>
-          <h1 className="text-5xl font-bold leading-tight tracking-tight text-white md:text-7xl">
+          <h1 className="text-4xl font-bold leading-tight tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
             {c.headlineLead} <span className="text-blue-500">{c.headlineAccent}</span>
           </h1>
         </div>

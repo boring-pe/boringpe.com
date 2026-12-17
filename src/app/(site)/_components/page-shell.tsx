@@ -42,10 +42,10 @@ export function StructureMap({ here }: { here: Here }) {
 export function PageHero({ title, lead, body, art, compact }: { title: string; lead?: string; body?: string; art?: React.ReactNode; compact?: boolean }) {
   return (
     <section className={compact ? "border-b border-slate-800 px-6 pt-24 pb-10 lg:pt-28 lg:pb-14" : "pt-32 pb-14 md:pt-40 md:pb-20 px-6 border-b border-slate-800"}>
-      <div className={`max-w-6xl mx-auto grid gap-10 ${art ? "lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-center" : ""}`}>
-        <div className="max-w-2xl">
-          <h1 className="text-5xl md:text-6xl text-white mb-6">{title}</h1>
-          {lead ? <p className="text-xl md:text-2xl text-slate-200 leading-snug mb-5">{lead}</p> : null}
+      <div className={`mx-auto grid max-w-6xl gap-8 sm:gap-10 ${art ? "md:grid-cols-[minmax(0,1fr)_minmax(14rem,26rem)] md:items-center" : ""}`}>
+        <div className="min-w-0 max-w-2xl">
+          <h1 className="mb-4 text-4xl text-white sm:mb-6 sm:text-5xl md:text-6xl">{title}</h1>
+          {lead ? <p className="mb-5 text-lg leading-snug text-slate-200 sm:text-xl md:text-2xl">{lead}</p> : null}
           {body
             ? body.split(/\n\s*\n/).map((para, i) => (
                 <p key={i} className="text-base md:text-lg text-slate-400 leading-relaxed mb-4 whitespace-pre-line">{para}</p>
