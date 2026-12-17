@@ -29,9 +29,6 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
         <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">Contact us</p>
         <h1 className="mt-3 text-3xl tracking-tight">Let’s talk</h1>
         <div className="mt-4 h-px w-16 bg-blue-500" />
-        <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300">
-          A question about Boring PE, Boring Marrow or Impact Marrow. Write, and it comes straight here.
-        </p>
         <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full border border-slate-700/80" />
         <div className="pointer-events-none absolute -bottom-6 left-8 h-32 w-32 rounded-full border border-slate-700/60" />
       </aside>
