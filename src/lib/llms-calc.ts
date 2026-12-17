@@ -7,7 +7,6 @@ export const SITE_URL = "https://boringpe.com";
 const line = (v: string | undefined) => (v ?? "").replace(/\s+/g, " ").replace(/[<>]/g, "").trim();
 
 export function buildLlmsTxt(c: Record<string, string>, base = SITE_URL): string {
-  const email = line(c.contactEmail);
   const out = [
     "# Boring PE",
     "",
@@ -26,8 +25,6 @@ export function buildLlmsTxt(c: Record<string, string>, base = SITE_URL): string
     "## For founders",
     "",
     `${line(c.foundersTitle)} ${line(c.foundersBody)}`,
-    "",
-    ...(email ? [`- [${line(c.ctaLabel) || "Contact"}](mailto:${email}): Write to ${email} for a confidential conversation.`] : []),
     "",
     "## Related",
     "",

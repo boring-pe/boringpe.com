@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useFormStatus } from "react-dom";
-import { Mail, Send } from "lucide-react";
+import { Send } from "lucide-react";
 import { submitConnect, type ConnectState } from "./actions";
 import { CONSENT_TEXT, RIGHTS } from "@/lib/privacy";
 import { submitPrivacyRequest } from "../legal/actions";
@@ -17,7 +17,7 @@ function SendButton() {
   );
 }
 
-export function ConnectForm({ email, subject = "" }: { email: string; subject?: string }) {
+export function ConnectForm({ subject = "" }: { subject?: string }) {
   const [state, setState] = useState<ConnectState | null>(null);
   const [count, setCount] = useState(0);
   const [kind, setKind] = useState("message");
@@ -32,13 +32,6 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
         <p className="mt-6 max-w-sm text-base leading-relaxed text-slate-300">
           A question about Boring PE, Boring Marrow or Impact Marrow. Write, and it comes straight here.
         </p>
-        <a href={`mailto:${email}`} className="mt-10 flex items-start gap-3 text-sm">
-          <Mail className="mt-0.5 h-4 w-4 text-blue-400" aria-hidden />
-          <span>
-            <span className="block text-[11px] font-semibold tracking-[0.16em] text-slate-500">Email</span>
-            <span className="font-medium text-white">{email}</span>
-          </span>
-        </a>
         <div className="pointer-events-none absolute -bottom-16 -left-10 h-48 w-48 rounded-full border border-slate-700/80" />
         <div className="pointer-events-none absolute -bottom-6 left-8 h-32 w-32 rounded-full border border-slate-700/60" />
       </aside>

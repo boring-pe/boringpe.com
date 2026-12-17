@@ -11,7 +11,7 @@ test("llms.txt follows the format: a title, a summary, then sections of links", 
   for (const h of ["## How Boring PE works", "## For founders", "## Related", "## Optional"]) assert.ok(lines.includes(h), h);
   for (const a of ["boring-marrow", "impact-marrow", "media"]) assert.ok(txt.includes(`](https://boringpe.com/${a})`), a);
   assert.doesNotMatch(txt, /boringpe\.com\/(build|co-build|own|enable|about)\)/);
-  assert.match(txt, /mailto:hello@boringpe\.com/);
+  assert.doesNotMatch(txt, /mailto:/);
   assert.doesNotMatch(txt, /\n\n\n/);
 });
 
@@ -19,5 +19,5 @@ test("it uses the site's own wording, and stray markup cannot break it", () => {
   const c = { ...defaultsFor("boringpe"), stackBody: "We build\n\n## not a heading <script>", contactEmail: "" };
   const txt = buildLlmsTxt(c);
   assert.match(txt, /\[Boring Marrow\]\(https:\/\/boringpe\.com\/boring-marrow\): We build ## not a heading script/);
-  assert.doesNotMatch(txt, /mailto:/, "no contact line without an email");
+  assert.doesNotMatch(txt, /mailto:/);
 });

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { getSiteContent } from "@/lib/content";
 import { LegalNav } from "./legal-nav";
 
 export const metadata: Metadata = {
@@ -19,13 +18,7 @@ function Point({ title, children }: { title: string; children: React.ReactNode }
   );
 }
 
-export default async function LegalPage() {
-  const c = await getSiteContent("boringpe");
-  const mail = (
-    <a href={`mailto:${c.contactEmail}`} className="text-blue-400 underline underline-offset-4 hover:text-blue-300">
-      {c.contactEmail}
-    </a>
-  );
+export default function LegalPage() {
   return (
     <section className="px-6 pt-24 pb-20 lg:pt-28">
       <div className="mx-auto w-full max-w-3xl">
@@ -40,7 +33,7 @@ export default async function LegalPage() {
               <Point title="Not an offer">The site describes Boring PE. Nothing on it is an offer to invest, buy, sell, or partner, and nothing on it is investment, legal, or tax advice. A conversation starts only when Boring PE agrees to it in writing.</Point>
               <Point title="Our material">The words, drawings, and layout belong to Boring Private Enterprise. They may not be copied, republished, or used to train an AI model without written permission.</Point>
               <Point title="The portal">Only people Boring PE has allowed in. Do not share a sign-in, open an area you were not given, or send personal data you have no right to send.</Point>
-              <Point title="Law">The site is provided as it is. These terms are governed by the laws of India. Write to {mail}.</Point>
+              <Point title="Law">The site is provided as it is. These terms are governed by the laws of India. Questions go through <Link href="/connect" className="text-blue-400 underline underline-offset-4 hover:text-blue-300">Connect with Us</Link>.</Point>
             </div>
           </article>
 
@@ -48,7 +41,7 @@ export default async function LegalPage() {
             <h2 className="text-2xl font-semibold text-white">Privacy Policy</h2>
             <p className="mt-2 text-slate-400">What is kept, why, and for how long.</p>
             <div className="mt-6">
-              <Point title="Who decides">Boring PE decides why and how personal data on this site and in the portal is used. Write to {mail}.</Point>
+              <Point title="Who decides">Boring PE decides why and how personal data on this site and in the portal is used. A question goes through <Link href="/connect" className="text-blue-400 underline underline-offset-4 hover:text-blue-300">Connect with Us</Link>.</Point>
               <Point title="Connect with Us">Name, email, an optional subject and the message, only so Boring PE can reply and keep a record.</Point>
               <Point title="Portal and KYC">The portal keeps the email, name, and role of people Boring PE has invited. KYC keeps only what a person agrees to share, and only the last four digits of an Aadhaar number.</Point>
               <Point title="What we do not do">The data is not sold and it is not used to advertise. The site is not for anyone under 18. There is a sign-in cookie and no advertising cookie. Hosting may process data outside India.</Point>

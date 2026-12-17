@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getSiteContent } from "@/lib/content";
 import { ConnectForm } from "./form";
 
 export const metadata: Metadata = {
@@ -9,10 +8,9 @@ export const metadata: Metadata = {
 
 export default async function ConnectPage({ searchParams }: { searchParams: Promise<{ topic?: string }> }) {
   const { topic } = await searchParams;
-  const c = await getSiteContent("boringpe");
   return (
     <section className="px-6 pt-24 pb-14 lg:pt-28">
-      <ConnectForm email={c.contactEmail} subject={topic} />
+      <ConnectForm subject={topic} />
     </section>
   );
 }
