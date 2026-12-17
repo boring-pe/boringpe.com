@@ -4,7 +4,8 @@ import { useState } from "react";
 import { useFormStatus } from "react-dom";
 import { Mail, Send } from "lucide-react";
 import { submitConnect, type ConnectState } from "./actions";
-import { CONSENT_TEXT } from "@/lib/privacy";
+import { CONSENT_TEXT, RIGHTS } from "@/lib/privacy";
+import { submitPrivacyRequest } from "../legal/actions";
 
 function SendButton() {
   const { pending } = useFormStatus();
@@ -19,6 +20,7 @@ function SendButton() {
 export function ConnectForm({ email, subject = "" }: { email: string; subject?: string }) {
   const [state, setState] = useState<ConnectState | null>(null);
   const [count, setCount] = useState(0);
+  const [kind, setKind] = useState("message");
   const topic = subject === "Founder advisory" ? "Boring Marrow" : subject;
 
   return (
@@ -49,7 +51,19 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
             <p className="mt-2 text-slate-600">Boring PE will reply to the email you gave.</p>
           </div>
         ) : (
-          <form action={async (data) => setState(await submitConnect(state, data))} data-topic={topic}>
+          <form
+            action={async (data) => {
+              const chosen = String(data.get("kind") ?? "message");
+              if (chosen === "message") {
+                setState(await submitConnect(state, data));
+                return;
+              }
+              data.set("detail", String(data.get("message") ?? ""));
+              const result = await submitPrivacyRequest(null, data);
+              setState(result.ok ? { ok: true } : result);
+            }}
+            data-topic={topic}
+          >
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
             <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">Send a message</p>
             <p className="mt-2 text-slate-600">It goes straight to Boring PE.</p>
@@ -62,13 +76,24 @@ export function ConnectForm({ email, subject = "" }: { email: string; subject?: 
               <input name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
             </label>
             <label className="mt-5 block text-xs font-semibold tracking-[0.14em] text-slate-600">
-              Subject <span className="font-normal normal-case tracking-normal text-slate-400">(optional)</span>
-              <input name="subject" maxLength={160} defaultValue={topic} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
+              This is
+              <select name="kind" value={kind} onChange={(e) => setKind(e.target.value)} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none">
+                <option value="message">A message</option>
+                {RIGHTS.map((right) => (
+                  <option key={right.id} value={right.id}>{right.label}</option>
+                ))}
+              </select>
             </label>
+            {kind === "message" ? (
+              <label className="mt-5 block text-xs font-semibold tracking-[0.14em] text-slate-600">
+                Subject <span className="font-normal normal-case tracking-normal text-slate-400">(optional)</span>
+                <input name="subject" maxLength={160} defaultValue={topic} className="mt-2 w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
+              </label>
+            ) : null}
             <label className="mt-5 block text-xs font-semibold tracking-[0.14em] text-slate-600">
               Message <span className="text-blue-700">*</span>
-              <textarea name="message" required minLength={4} maxLength={2000} rows={5} onChange={(e) => setCount(e.target.value.length)} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 focus:border-slate-900 focus:outline-none" />
-              <span className="mt-1 block text-right text-xs font-normal tracking-normal text-slate-400">{count} / 2000</span>
+              <textarea name="message" required minLength={4} maxLength={kind === "message" ? 2000 : 1000} rows={5} onChange={(e) => setCount(e.target.value.length)} placeholder={kind === "message" ? "" : "Which form or account this is about, and what you want done."} className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-4 py-3 text-base font-normal tracking-normal text-slate-900 placeholder:text-slate-400 focus:border-slate-900 focus:outline-none" />
+              <span className="mt-1 block text-right text-xs font-normal tracking-normal text-slate-400">{count} / {kind === "message" ? 2000 : 1000}</span>
             </label>
             <label className="mt-2 flex items-start gap-2 text-sm font-normal normal-case tracking-normal text-slate-600">
               <input type="checkbox" name="consent" value="yes" required className="mt-1 accent-slate-900" />

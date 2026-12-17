@@ -2,7 +2,7 @@
 export const NOTICE_VERSION = "2026-12-17";
 
 export const CONSENT_TEXT =
-  "I agree that Boring PE may keep my name, email, subject and message, only to reply and keep a record of it. I can withdraw this from the Legal page.";
+  "I agree that Boring PE may keep my name, email, subject and message, only to reply and keep a record of it. I can withdraw this from Connect with Us.";
 
 export const RIGHTS = [
   { id: "access", label: "See what you hold about me" },

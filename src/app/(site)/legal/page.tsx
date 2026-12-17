@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getSiteContent } from "@/lib/content";
 import { LegalNav } from "./legal-nav";
-import { PrivacyRequestForm } from "./request-form";
 
 export const metadata: Metadata = {
   title: "Legal | Boring PE",
@@ -28,8 +28,7 @@ export default async function LegalPage() {
   );
   return (
     <section className="px-6 pt-24 pb-20 lg:pt-28">
-      <div className="mx-auto grid w-full max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-16">
-        <div className="min-w-0">
+      <div className="mx-auto w-full max-w-3xl">
           <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Legal</h1>
           <LegalNav />
 
@@ -64,20 +63,9 @@ export default async function LegalPage() {
               <Point title="The roles">Boring PE is the Data Fiduciary. You are the Data Principal.</Point>
               <Point title="Consent">It is asked for a stated purpose, in plain words, before a form is kept. You can withdraw it. Withdrawal does not undo a reply already sent.</Point>
               <Point title="A reply">Ask to see what is held, correct it, erase it, withdraw consent, name someone to act for you, or raise a grievance. Boring PE replies to the same email within 30 days.</Point>
-              <Point title="If that is not enough">You may complain to the Data Protection Board of India. Use the form beside this page.</Point>
+              <Point title="If that is not enough">You may complain to the Data Protection Board of India. A request is made on <Link href="/connect" className="text-blue-400 underline underline-offset-4 hover:text-blue-300">Connect with Us</Link>.</Point>
             </div>
           </article>
-        </div>
-
-        <aside className="lg:sticky lg:top-28">
-          <div className="rounded-xl border border-slate-800 bg-slate-900 p-5 sm:p-6">
-            <h2 className="text-lg font-semibold text-white">Make a request</h2>
-            <p className="mt-1 text-sm text-slate-400">Use the email you gave Boring PE. A reply goes to that address.</p>
-            <div className="mt-5">
-              <PrivacyRequestForm />
-            </div>
-          </div>
-        </aside>
       </div>
     </section>
   );
