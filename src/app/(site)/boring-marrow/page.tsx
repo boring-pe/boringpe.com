@@ -10,7 +10,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="boring-marrow">
-      <PageHero title="Boring Marrow" />
+      <PageHero title="Boring Marrow" lead="We Power Business Stack" />
       <Rail title="Four parts" intro="They belong to Boring Marrow. They are not separate public pages.">
         <FrameworkIllustration className="mb-10 h-auto w-full max-w-xl" />
         <Points
