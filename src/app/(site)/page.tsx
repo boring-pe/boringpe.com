@@ -8,7 +8,7 @@ export default async function Home() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="home">
-      <section id="top" className="scroll-mt-24 px-6 pt-32 pb-12 md:pt-48 md:pb-16">
+      <section id="top" className="scroll-mt-24 px-6 pt-24 pb-10 lg:pt-28 lg:pb-12">
         <div className="mx-auto max-w-4xl text-center">
           <a
             href="#choices"
