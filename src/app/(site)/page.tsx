@@ -8,23 +8,17 @@ export default async function Home() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="home">
-      <section id="top" className="scroll-mt-24 pt-32 pb-16 md:pt-48 md:pb-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-900 border border-slate-700 text-slate-400 text-xs font-medium mb-6">
-            <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-            {c.badge}
-          </div>
-          <h1 className="text-5xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-tight">
+      <section id="top" className="scroll-mt-24 px-6 pt-32 pb-12 md:pt-48 md:pb-16">
+        <div className="mx-auto max-w-4xl text-center">
+          <h1 className="text-5xl font-bold leading-tight tracking-tight text-white md:text-7xl">
             {c.headlineLead} <span className="text-blue-500">{c.headlineAccent}</span>
           </h1>
-          <p className="text-lg md:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">{c.intro}</p>
         </div>
       </section>
 
       <section className="px-6 pb-24">
-        <div className="max-w-5xl mx-auto">
-          <p className="text-center text-sm font-semibold tracking-[0.18em] uppercase text-blue-400">Boring PE · a private enterprise</p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
+        <div className="mx-auto max-w-5xl">
+          <div className="grid gap-6 md:grid-cols-2">
             <Link href="/boring-marrow" className="group rounded-xl border border-slate-800 bg-slate-900 p-8 hover:border-slate-600">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">1 · Business</p>
               <h2 className="mt-2 text-2xl font-bold text-white">Boring Marrow</h2>
