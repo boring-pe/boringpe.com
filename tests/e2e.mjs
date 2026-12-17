@@ -2489,9 +2489,9 @@ await step("public site: every menu item is its own page with the shared menu an
   await p.waitForURL(/\/connect\?topic=Boring/);
   assert.equal(await p.getAttribute("form[data-topic]", "data-topic"), "Boring Marrow", "the topic is preselected");
 
-  // The home page's cards lead to the pages.
+  // The menu leads to the pages.
   await p.goto("/");
-  await p.click('a[href="/co-build"]:has-text("Read more")');
+  await p.click('nav[aria-label="Site"] a[href="/co-build"] >> visible=true');
   await p.waitForURL(/\/co-build$/);
   const map = await (await p.request.get("/sitemap.xml")).text();
   for (const [href] of pages) assert.ok(map.includes(`https://boringpe.com${href}</loc>`), href);
