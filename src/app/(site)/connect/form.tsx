@@ -94,9 +94,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
             }}
           >
             <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
-            <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">DPDP Act Request</p>
-            <p className="mt-1 text-sm text-slate-600">Use the email you gave Boring PE. A reply goes to that address.</p>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="grid gap-3 sm:grid-cols-2">
               <label className="block text-xs font-semibold tracking-[0.14em] text-slate-600">
                 Full name <span className="text-blue-700">*</span>
                 <input name="name" required maxLength={120} autoComplete="name" className={input} />
