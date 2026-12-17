@@ -203,27 +203,38 @@ export function AdvisoryIllustration({ className }: Props) {
   );
 }
 
-/** Impact Marrow: people on shared ground, joined, with progress rising above them. */
+/** Impact Marrow: a banyan, one trunk spreading into a canopy held up by its own roots. */
 export function ImpactIllustration({ className }: Props) {
   return (
     <Frame className={className}>
-      <Ground y={220} />
-      <path d="M36 150 C 110 36, 290 36, 364 150" stroke={BLUE} strokeWidth={1.75} />
-      <path d="M64 162 C 130 72, 270 72, 336 162" stroke={FAINT} strokeWidth={1.25} />
-      {[118, 200, 282].map((x, i) => {
-        const lift = i === 1 ? 10 : 0;
-        return (
-          <g key={x}>
-            <circle cx={x} cy={118 - lift} r={12} stroke={i === 1 ? BLUE : INK} strokeWidth={1.5} fill={i === 1 ? WASH : "rgba(15,23,42,0.92)"} />
-            <path d={`M${x} ${130 - lift} L${x} 188`} stroke={INK} strokeWidth={1.75} />
-            <path d={`M${x - 18} ${158 - lift / 2} L${x + 18} ${158 - lift / 2}`} stroke={SOFT} strokeWidth={1.5} />
-            <path d={`M${x} 188 L${x - 14} 220 M${x} 188 L${x + 14} 220`} stroke={INK} strokeWidth={1.5} />
-          </g>
-        );
-      })}
-      <path d="M136 153 L164 153 M236 153 L264 153" stroke={BLUE} strokeWidth={1.75} />
-      <path d="M118 220 C 150 258, 174 258, 200 220 C 226 258, 250 258, 282 220" stroke={BLUE} strokeWidth={1.5} />
-      <circle cx={200} cy={252} r={4} fill={BLUE} />
+      <Ground y={252} />
+      {[
+        [200, 86, 118, 58],
+        [86, 108, 58, 34],
+        [314, 108, 58, 34],
+        [146, 58, 46, 28],
+        [256, 56, 48, 28],
+        [40, 128, 28, 18],
+        [360, 128, 28, 18],
+      ].map(([cx, cy, rx, ry], i) => (
+        <ellipse key={i} cx={cx} cy={cy} rx={rx} ry={ry} stroke={i === 0 ? BLUE : INK} strokeWidth={1.5} fill={i === 0 ? WASH : "rgba(15,23,42,0.55)"} />
+      ))}
+      <path d="M184 132 C 178 176, 170 210, 162 252 L238 252 C 230 210, 222 176, 216 132 Z" stroke={INK} strokeWidth={1.75} fill="rgba(15,23,42,0.92)" />
+      <path d="M194 146 C 150 132, 96 128, 58 140" stroke={INK} strokeWidth={1.5} />
+      <path d="M206 146 C 250 132, 304 128, 342 140" stroke={INK} strokeWidth={1.5} />
+      <path d="M198 128 C 164 104, 112 98, 74 114" stroke={SOFT} strokeWidth={1.25} />
+      <path d="M202 128 C 236 104, 288 98, 326 114" stroke={SOFT} strokeWidth={1.25} />
+      {[
+        [70, 140],
+        [124, 124],
+        [276, 124],
+        [330, 140],
+      ].map(([x, y]) => (
+        <path key={x} d={`M${x} ${y} C ${x - 6} ${y + 46}, ${x + 8} ${y + 78}, ${x} 252`} stroke={BLUE} strokeWidth={1.5} />
+      ))}
+      {[104, 156, 244, 296].map((x, i) => (
+        <line key={x} x1={x} y1={108 + (i % 2) * 10} x2={x + (i % 2 ? 3 : -3)} y2={176 + (i % 3) * 16} stroke={BLUE} strokeWidth={1.25} />
+      ))}
     </Frame>
   );
 }
