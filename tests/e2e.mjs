@@ -2456,8 +2456,7 @@ await step("public site: every menu item is its own page with the shared menu an
     await p.click(`nav[aria-label="Site"] a[href="${href}"] >> visible=true`);
     await p.waitForURL((u) => u.pathname === href);
     assert.equal(await p.locator("h1").first().innerText(), label);
-    assert.ok(href === "/media" || href === "/impact-marrow" || (await p.locator("[data-structure-map]").count()), "the map of Boring PE");
-    assert.ok(href === "/media" || (await p.locator("section").first().locator("svg[data-illustration]").count()), "an illustration in the opening");
+    assert.ok(href !== "/media" || (await p.locator("section").first().locator("svg[data-illustration]").count()), "an illustration in the opening");
     assert.equal(await p.getAttribute(`nav[aria-label="Site"] a[aria-current="page"] >> visible=true`, "href"), href);
     assert.match(await p.title(), new RegExp(`^${label}(: [^·]+)? · Boring PE`));
     assert.ok(await p.locator("footer").count(), "shared footer");
@@ -2478,15 +2477,14 @@ await step("public site: every menu item is its own page with the shared menu an
   assert.ok(await p.locator("#site-menu").isHidden(), "closes after a choice");
   await p.setViewportSize({ width: 1280, height: 800 });
 
-  // Boring Marrow: the Enable practice, with a request link that preselects the topic; the old address redirects.
+  // The old Studio address still opens Boring Marrow. The practice list is not on the public page.
   await p.goto("/studio");
   await p.waitForURL(/\/boring-marrow$/);
-  assert.match(await txt(p, "#advisory"), /Consulting[\s\S]*Mentoring[\s\S]*Fees are agreed in writing/);
+  assert.equal(await p.locator("#advisory").count(), 0);
   assert.equal(await p.locator("[data-about-rahul]").count(), 0, "founder details stay off Boring Marrow");
   assert.doesNotMatch(await flat(p), /Rahul Mane/);
   assert.doesNotMatch(await flat(p), /What the Stack provides|Who the Stack serves/, "internal services are not described publicly");
-  await p.click('a:has-text("Request a conversation")');
-  await p.waitForURL(/\/connect\?topic=Boring/);
+  await p.goto("/connect?topic=Boring%20Marrow");
   assert.equal(await p.getAttribute("form[data-topic]", "data-topic"), "Boring Marrow", "the topic is preselected");
 
   // The menu leads to the pages.

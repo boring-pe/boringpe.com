@@ -20,7 +20,7 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
     where: "boringpe.com",
     path: "/",
     fields: [
-      { key: "badge", label: "Top badge", max: 80, default: "Boring PE · a private enterprise" },
+      { key: "badge", label: "Top badge", max: 80, default: "Boring Private Enterprise" },
       { key: "headlineLead", label: "Headline, first part", max: 60, default: "Powering the" },
       { key: "headlineAccent", label: "Headline, highlighted part", max: 60, default: "Business Stack." },
       {
