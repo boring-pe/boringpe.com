@@ -10,7 +10,7 @@ export default function Page() {
     <div data-page="boring-marrow">
       <PageHero
         title="Boring Marrow"
-        lead="We Power and Do Business"
+        lead="We Do Business by Powering the Business Stack."
         art={<FrameworkIllustration className="h-auto w-full" />}
       />
     </div>

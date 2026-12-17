@@ -446,7 +446,7 @@ await step("site content: restoring brings back the original wording", async () 
     await A.page.waitForTimeout(500);
   }
   assert.ok(!html.includes("Business Stack, Edited."));
-  assert.ok(html.includes("Powering the"));
+  assert.ok(html.includes("We Power and"));
 });
 
 await step("personal desk: notes are private to the Super Admin", async () => {

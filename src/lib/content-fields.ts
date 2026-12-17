@@ -21,8 +21,8 @@ export const SITES: Record<SiteId, { label: string; where: string; path: string;
     path: "/",
     fields: [
       { key: "badge", label: "Top badge", max: 80, default: "Boring Private Enterprise" },
-      { key: "headlineLead", label: "Headline, first part", max: 60, default: "Powering the" },
-      { key: "headlineAccent", label: "Headline, highlighted part", max: 60, default: "Business Stack." },
+      { key: "headlineLead", label: "Headline, first part", max: 60, default: "We Power and" },
+      { key: "headlineAccent", label: "Headline, highlighted part", max: 60, default: "Do Business" },
       {
         key: "intro",
         label: "Intro paragraph",
