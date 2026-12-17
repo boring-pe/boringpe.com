@@ -239,9 +239,6 @@ export function FrameworkIllustration({ className }: Props) {
       <ellipse cx={cx} cy={cy} rx={108} ry={74} stroke={BLUE} strokeWidth={1.25} strokeDasharray="4 7" fill="none" />
       <ellipse cx={cx} cy={cy} rx={78} ry={52} stroke={FAINT} strokeWidth={1} />
       <circle cx={cx} cy={cy} r={30} stroke={BLUE} strokeWidth={1.5} fill={WASH} />
-      <text x={cx} y={cy + 4} textAnchor="middle" fill={LIGHT} stroke="none" fontSize={11} fontFamily="Inter, sans-serif">
-        Marrow
-      </text>
       {[
         { x: cx, y: cy - 74, label: "Build", anchor: "middle" as const, lx: cx, ly: cy - 88 },
         { x: cx + 108, y: cy, label: "Co-Build", anchor: "start" as const, lx: cx + 120, ly: cy + 4 },
