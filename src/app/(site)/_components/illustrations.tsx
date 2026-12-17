@@ -227,35 +227,27 @@ export function ImpactIllustration({ className }: Props) {
   );
 }
 
-/** The four parts travel one orbit. The names stay put so they can be read. */
+/** The four parts sit apart on one orbit. */
 export function FrameworkIllustration({ className }: Props) {
   const cx = 200;
   const cy = 128;
-  const path = `M ${cx} ${cy - 74} A 108 74 0 1 1 ${cx} ${cy + 74} A 108 74 0 1 1 ${cx} ${cy - 74}`;
   return (
     <Frame className={className} viewBox="0 0 400 256">
-      <style>
-        {`.orbit-ring{animation:orbit-dash 14s linear infinite}
-          .sat{offset-path:path("${path}");offset-rotate:0deg;offset-distance:var(--start);animation:orbit-go 28s linear infinite}
-          @keyframes orbit-dash{to{stroke-dashoffset:-88}}
-          @keyframes orbit-go{to{offset-distance:calc(var(--start) + 100%)}}
-          @media (prefers-reduced-motion:reduce){.orbit-ring,.sat{animation:none}}`}
-      </style>
-      <ellipse className="orbit-ring" cx={cx} cy={cy} rx={108} ry={74} stroke={BLUE} strokeWidth={1.25} strokeDasharray="4 7" fill="none" />
+      <ellipse cx={cx} cy={cy} rx={108} ry={74} stroke={BLUE} strokeWidth={1.25} strokeDasharray="4 7" fill="none" />
       <ellipse cx={cx} cy={cy} rx={78} ry={52} stroke={FAINT} strokeWidth={1} />
       <circle cx={cx} cy={cy} r={30} stroke={BLUE} strokeWidth={1.5} fill={WASH} />
       {[
-        { label: "Build", anchor: "middle" as const, lx: cx, ly: cy - 88 },
-        { label: "Co-Build", anchor: "start" as const, lx: cx + 120, ly: cy + 4 },
-        { label: "Own", anchor: "middle" as const, lx: cx, ly: cy + 96 },
-        { label: "Enable", anchor: "end" as const, lx: cx - 120, ly: cy + 4 },
+        { x: cx, y: cy - 74, label: "Build", anchor: "middle" as const, lx: cx, ly: cy - 88 },
+        { x: cx + 108, y: cy, label: "Co-Build", anchor: "start" as const, lx: cx + 120, ly: cy + 4 },
+        { x: cx, y: cy + 74, label: "Own", anchor: "middle" as const, lx: cx, ly: cy + 96 },
+        { x: cx - 108, y: cy, label: "Enable", anchor: "end" as const, lx: cx - 120, ly: cy + 4 },
       ].map((node) => (
-        <text key={node.label} x={node.lx} y={node.ly} textAnchor={node.anchor} fill={LIGHT} stroke="none" fontSize={13} fontFamily="Inter, sans-serif">
-          {node.label}
-        </text>
-      ))}
-      {["0%", "25%", "50%", "75%"].map((start) => (
-        <circle key={start} className="sat" r={5} fill={BLUE} style={{ ["--start" as string]: start }} />
+        <g key={node.label}>
+          <circle cx={node.x} cy={node.y} r={5} fill={BLUE} />
+          <text x={node.lx} y={node.ly} textAnchor={node.anchor} fill={LIGHT} stroke="none" fontSize={13} fontFamily="Inter, sans-serif">
+            {node.label}
+          </text>
+        </g>
       ))}
     </Frame>
   );
