@@ -38,21 +38,21 @@ export function StructureMap({ here }: { here: Here }) {
   );
 }
 
-/** A page's opening: the title and its text on the left, the page's illustration on the right. */
-export function PageHero({ title, lead, body, art }: { title: string; lead: string; body?: string; art: React.ReactNode }) {
+/** A page's opening: the title and its text. An illustration sits on the right only when one is given. */
+export function PageHero({ title, lead, body, art }: { title: string; lead?: string; body?: string; art?: React.ReactNode }) {
   return (
     <section className="pt-32 pb-14 md:pt-40 md:pb-20 px-6 border-b border-slate-800">
-      <div className="max-w-6xl mx-auto grid gap-10 lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-center">
+      <div className={`max-w-6xl mx-auto grid gap-10 ${art ? "lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-center" : ""}`}>
         <div className="max-w-2xl">
           <h1 className="text-5xl md:text-6xl text-white mb-6">{title}</h1>
-          <p className="text-xl md:text-2xl text-slate-200 leading-snug mb-5">{lead}</p>
+          {lead ? <p className="text-xl md:text-2xl text-slate-200 leading-snug mb-5">{lead}</p> : null}
           {body
             ? body.split(/\n\s*\n/).map((para, i) => (
                 <p key={i} className="text-base md:text-lg text-slate-400 leading-relaxed mb-4 whitespace-pre-line">{para}</p>
               ))
             : null}
         </div>
-        <div className="mx-auto w-full max-w-md lg:max-w-none">{art}</div>
+        {art ? <div className="mx-auto w-full max-w-md lg:max-w-none">{art}</div> : null}
       </div>
     </section>
   );

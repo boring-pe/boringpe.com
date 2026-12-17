@@ -1,5 +1,4 @@
 import { getSiteContent } from "@/lib/content";
-import { AdvisoryIllustration } from "../_components/illustrations";
 import { ContactBand, PageHero, Points, Rail, SeeAlso, Steps } from "../_components/page-shell";
 import { pageMeta } from "../_components/meta";
 import { seeAlso } from "../_components/see-also";
@@ -26,7 +25,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="boring-marrow">
-      <PageHero art={<AdvisoryIllustration className="w-full h-auto" />} title="Boring Marrow" lead={c.stackBody} />
+      <PageHero title="Boring Marrow" />
       <Rail title="Four parts" intro="They belong to Boring Marrow. They are not separate public pages.">
         <Points
           items={[

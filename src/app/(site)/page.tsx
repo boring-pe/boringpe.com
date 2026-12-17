@@ -28,7 +28,6 @@ export default async function Home() {
             <Link href="/boring-marrow" className="group rounded-xl border border-slate-800 bg-slate-900 p-8 hover:border-slate-600">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">1 · Business</p>
               <h2 className="mt-2 text-2xl font-bold text-white">Boring Marrow</h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-400">{c.stackBody}</p>
               <p className="mt-4 text-sm text-blue-400 group-hover:text-blue-300">Build, Co-Build, Own, Enable</p>
             </Link>
             <Link href="/impact-marrow" className="group rounded-xl border border-slate-800 bg-slate-900 p-8 hover:border-slate-600">
