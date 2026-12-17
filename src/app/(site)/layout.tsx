@@ -9,16 +9,14 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
     <div className="site min-h-screen bg-slate-950 text-slate-50 selection:bg-blue-900 selection:text-white flex flex-col">
       <SiteNav />
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-slate-800 bg-slate-950 px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-5">
-          <div className="flex items-center justify-between gap-6">
-            <div className="flex items-center gap-2">
-              <Building2 className="h-6 w-6 shrink-0 text-blue-500" />
-              <span className="text-lg font-bold tracking-tight text-white">BORING PE</span>
-            </div>
-            <p className="text-right text-xs leading-5 text-slate-600">© {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.</p>
+      <footer className="border-t border-slate-800 bg-slate-950 px-6 py-6">
+        <div className="mx-auto flex max-w-7xl items-center gap-6">
+          <div className="flex shrink-0 items-center gap-2">
+            <Building2 className="h-6 w-6 text-blue-500" />
+            <span className="whitespace-nowrap text-lg font-bold tracking-tight text-white">BORING PE</span>
           </div>
-          <p className="max-w-4xl text-left text-sm leading-relaxed text-slate-500">{c.footerTagline}</p>
+          <p className="min-w-0 flex-1 text-left text-sm leading-snug text-slate-500">{c.footerTagline}</p>
+          <p className="shrink-0 whitespace-nowrap text-right text-xs text-slate-600">© {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.</p>
         </div>
       </footer>
     </div>
