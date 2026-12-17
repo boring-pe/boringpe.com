@@ -203,40 +203,35 @@ export function AdvisoryIllustration({ className }: Props) {
   );
 }
 
-/** Impact Marrow: a banyan whose canopy and aerial roots stand over a row of homes. */
+/** Impact Marrow: a banyan as it grows, one crown held by a trunk of many roots. */
 export function ImpactIllustration({ className }: Props) {
   return (
     <Frame className={className}>
-      <line x1={24} y1={200} x2={376} y2={200} stroke={FAINT} strokeWidth={1.5} />
-      {/* wide banyan canopy */}
-      {[
-        [200, 78, 132, 46, WASH, BLUE],
-        [78, 96, 52, 28, "rgba(15,23,42,0.55)", INK],
-        [322, 96, 52, 28, "rgba(15,23,42,0.55)", INK],
-        [148, 52, 40, 22, "none", INK],
-        [254, 50, 42, 22, "none", INK],
-      ].map(([cx, cy, rx, ry, fill, stroke], i) => (
-        <ellipse key={i} cx={cx as number} cy={cy as number} rx={rx as number} ry={ry as number} stroke={stroke as string} strokeWidth={1.5} fill={fill as string} />
+      <Ground y={248} />
+      {/* crown */}
+      <path d="M18 128 C 40 52, 110 28, 168 36 C 188 18, 214 18, 232 36 C 290 26, 360 52, 382 128 C 340 96, 280 84, 200 90 C 120 84, 60 96, 18 128 Z" stroke={BLUE} strokeWidth={1.5} fill={WASH} />
+      <path d="M46 112 C 100 70, 156 58, 200 62 C 244 58, 300 70, 354 112" stroke={INK} strokeWidth={1.25} />
+      <path d="M72 104 C 120 78, 164 70, 200 74 C 236 70, 280 78, 328 104" stroke={SOFT} strokeWidth={1} />
+      {/* limbs */}
+      <path d="M168 118 C 120 108, 70 112, 28 128" stroke={INK} strokeWidth={2} />
+      <path d="M232 118 C 280 108, 330 112, 372 128" stroke={INK} strokeWidth={2} />
+      <path d="M186 108 C 150 96, 100 98, 58 112" stroke={SOFT} strokeWidth={1.25} />
+      <path d="M214 108 C 250 96, 300 98, 342 112" stroke={SOFT} strokeWidth={1.25} />
+      {/* trunk grown from roots */}
+      {[176, 188, 200, 212, 224].map((x, i) => (
+        <path key={x} d={`M${x} 122 C ${x + (i - 2) * 2} 170, ${x + (i % 2 ? 6 : -6)} 210, ${x + (i - 2) * 4} 248`} stroke={i === 2 ? INK : BLUE} strokeWidth={i === 2 ? 2.25 : 1.5} />
       ))}
-      {/* main trunk */}
-      <path d="M186 118 C 180 150, 174 176, 168 200 L232 200 C 226 176, 220 150, 214 118" stroke={INK} strokeWidth={1.75} fill="rgba(15,23,42,0.92)" />
-      <path d="M196 124 C 150 112, 96 108, 52 118" stroke={INK} strokeWidth={1.5} />
-      <path d="M204 124 C 250 112, 304 108, 348 118" stroke={INK} strokeWidth={1.5} />
-      {/* aerial roots that have reached the ground */}
-      <path d="M132 108 C 126 140, 122 170, 128 200" stroke={BLUE} strokeWidth={1.5} />
-      <path d="M268 108 C 274 140, 278 170, 272 200" stroke={BLUE} strokeWidth={1.5} />
-      <path d="M96 112 L92 158" stroke={BLUE} strokeWidth={1.25} />
-      <path d="M304 112 L308 158" stroke={BLUE} strokeWidth={1.25} />
-      {/* roots, the marrow */}
-      <path d="M200 200 C 192 222, 150 226, 96 246 M200 200 C 208 224, 252 228, 306 246 M200 200 C 198 230, 186 250, 170 272 M200 200 C 204 232, 218 250, 236 272 M200 200 C 190 214, 120 214, 60 222 M200 200 C 212 214, 284 214, 342 222" stroke={BLUE} strokeWidth={1.75} />
-      {/* homes and workshops above the roots */}
-      {[52, 92, 300, 340].map((x) => (
-        <g key={x}>
-          <path d={`M${x - 14} 200 L${x - 14} 182 L${x} 170 L${x + 14} 182 L${x + 14} 200`} stroke={SOFT} strokeWidth={1.25} fill="rgba(15,23,42,0.85)" />
-          <rect x={x - 4} y={188} width={8} height={12} stroke={SOFT} strokeWidth={1} />
-        </g>
+      {/* prop roots that have reached the ground */}
+      <path d="M92 124 C 78 170, 64 210, 56 248" stroke={BLUE} strokeWidth={1.75} />
+      <path d="M308 124 C 322 170, 336 210, 344 248" stroke={BLUE} strokeWidth={1.75} />
+      <path d="M128 116 C 118 160, 112 200, 108 248" stroke={INK} strokeWidth={1.35} />
+      <path d="M272 116 C 282 160, 288 200, 292 248" stroke={INK} strokeWidth={1.35} />
+      {/* roots still hanging */}
+      {[64, 148, 252, 336].map((x, i) => (
+        <line key={x} x1={x} y1={118 + (i % 2) * 8} x2={x + (i % 2 ? 3 : -2)} y2={168 + (i % 3) * 18} stroke={BLUE} strokeWidth={1.1} />
       ))}
-      {[[96, 246], [306, 246], [170, 272], [236, 272], [60, 222], [342, 222]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={3} fill={BLUE} />)}
+      {/* surface roots */}
+      <path d="M160 248 C 130 258, 90 260, 48 256 M240 248 C 270 258, 310 260, 352 256" stroke={BLUE} strokeWidth={1.35} />
     </Frame>
   );
 }
