@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getSiteContent } from "@/lib/content";
-import { NOTICE_VERSION } from "@/lib/privacy";
 import { LegalNav } from "./legal-nav";
 import { PrivacyRequestForm } from "./request-form";
 
@@ -31,9 +30,6 @@ export default async function LegalPage() {
     <section className="px-6 pt-24 pb-20 lg:pt-28">
       <div className="mx-auto w-full max-w-3xl">
         <h1 className="text-4xl font-bold tracking-tight text-white sm:text-5xl">Legal</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-slate-400">
-          Pick a part. The bar stays put while you read. Notice version {NOTICE_VERSION}.
-        </p>
         <LegalNav />
 
         <article id="terms" className="scroll-mt-36 mt-10">
