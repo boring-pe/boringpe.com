@@ -10,13 +10,15 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <SiteNav />
       <main className="flex-1">{children}</main>
       <footer className="border-t border-slate-800 bg-slate-950 px-6 py-8">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 sm:flex-row sm:items-center sm:justify-between sm:gap-8">
-          <div className="flex shrink-0 items-center gap-2">
-            <Building2 className="h-6 w-6 text-blue-500" />
-            <span className="text-lg font-bold text-white">BORING PE</span>
+        <div className="mx-auto flex max-w-7xl flex-col gap-5">
+          <div className="flex items-center justify-between gap-6">
+            <div className="flex items-center gap-2">
+              <Building2 className="h-6 w-6 shrink-0 text-blue-500" />
+              <span className="text-lg font-bold tracking-tight text-white">BORING PE</span>
+            </div>
+            <p className="text-right text-xs leading-5 text-slate-600">© {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.</p>
           </div>
-          <p className="text-sm leading-relaxed text-slate-500 sm:flex-1 sm:text-left">{c.footerTagline}</p>
-          <p className="shrink-0 text-xs text-slate-600">© {new Date().getFullYear()} Boring Private Enterprise. All Rights Reserved.</p>
+          <p className="max-w-4xl text-left text-sm leading-relaxed text-slate-500">{c.footerTagline}</p>
         </div>
       </footer>
     </div>
