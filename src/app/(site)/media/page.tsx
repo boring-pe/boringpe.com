@@ -11,7 +11,7 @@ export default async function Page() {
   const c = await getSiteContent("boringpe");
   return (
     <div data-page="media">
-      <PageHero art={<MediaIllustration className="w-full h-auto" />} title="Media" lead={c.mediaBody} />
+      <PageHero compact art={<MediaIllustration className="w-full h-auto" />} title="Media" lead={c.mediaBody} />
       <Rail title="Announcements">
         <p className="text-slate-400 leading-relaxed max-w-2xl">Nothing has been announced yet. New announcements will appear here first.</p>
       </Rail>

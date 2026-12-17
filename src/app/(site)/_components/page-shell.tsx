@@ -39,9 +39,9 @@ export function StructureMap({ here }: { here: Here }) {
 }
 
 /** A page's opening: the title and its text. An illustration sits on the right only when one is given. */
-export function PageHero({ title, lead, body, art }: { title: string; lead?: string; body?: string; art?: React.ReactNode }) {
+export function PageHero({ title, lead, body, art, compact }: { title: string; lead?: string; body?: string; art?: React.ReactNode; compact?: boolean }) {
   return (
-    <section className="pt-32 pb-14 md:pt-40 md:pb-20 px-6 border-b border-slate-800">
+    <section className={compact ? "border-b border-slate-800 px-6 pt-24 pb-10 lg:pt-28 lg:pb-14" : "pt-32 pb-14 md:pt-40 md:pb-20 px-6 border-b border-slate-800"}>
       <div className={`max-w-6xl mx-auto grid gap-10 ${art ? "lg:grid-cols-[minmax(0,1fr)_28rem] lg:items-center" : ""}`}>
         <div className="max-w-2xl">
           <h1 className="text-5xl md:text-6xl text-white mb-6">{title}</h1>
