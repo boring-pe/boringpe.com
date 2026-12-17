@@ -2449,7 +2449,7 @@ await step("verticals: Build, Co-Build, Own and Boring Marrow each have a page; 
 });
 
 await step("public site: every menu item is its own page with the shared menu and footer", async () => {
-  const pages = [["/boring-marrow", "Boring Marrow"], ["/build", "Build"], ["/co-build", "Co-Build"], ["/own", "Own"], ["/enable", "Enable"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
+  const pages = [["/boring-marrow", "Boring Marrow"], ["/impact-marrow", "Impact Marrow"], ["/media", "Media"], ["/about", "About Us"]];
   const p = B.page;
   await p.goto("/");
   for (const [href, label] of pages) {
@@ -2464,7 +2464,7 @@ await step("public site: every menu item is its own page with the shared menu an
   }
   // On a laptop every page is in the bar; on a phone the menu opens, closes on Escape and after a choice.
   await p.setViewportSize({ width: 1100, height: 800 });
-  await p.goto("/own");
+  await p.goto("/about");
   assert.ok(await p.locator('nav[aria-label="Site"] ul[data-bar] a[href="/about"]').isVisible(), "links in the bar at laptop width");
   await p.setViewportSize({ width: 390, height: 800 });
   const button = p.locator('nav[aria-label="Site"] button[aria-controls="site-menu"]');
@@ -2481,7 +2481,6 @@ await step("public site: every menu item is its own page with the shared menu an
   // Boring Marrow: the Enable practice, with a request link that preselects the topic; the old address redirects.
   await p.goto("/studio");
   await p.waitForURL(/\/boring-marrow$/);
-  await p.goto("/enable");
   assert.match(await txt(p, "#advisory"), /Consulting[\s\S]*Mentoring[\s\S]*Fees are agreed in writing/);
   assert.equal(await p.locator("[data-about-rahul]").count(), 0, "founder details stay off Boring Marrow");
   assert.doesNotMatch(await flat(p), /Rahul Mane/);
@@ -2492,8 +2491,8 @@ await step("public site: every menu item is its own page with the shared menu an
 
   // The menu leads to the pages.
   await p.goto("/");
-  await p.click('nav[aria-label="Site"] a[href="/co-build"] >> visible=true');
-  await p.waitForURL(/\/co-build$/);
+  await p.click('nav[aria-label="Site"] a[href="/impact-marrow"] >> visible=true');
+  await p.waitForURL(/\/impact-marrow$/);
   const map = await (await p.request.get("/sitemap.xml")).text();
   for (const [href] of pages) assert.ok(map.includes(`https://boringpe.com${href}</loc>`), href);
 });
@@ -2504,7 +2503,7 @@ await step("llms.txt describes Boring PE from the site's own wording", async () 
   assert.match(r.headers()["content-type"] ?? "", /text\/plain/);
   const t = await r.text();
   assert.match(t, /^# Boring PE\n\n> /);
-  assert.match(t, /\[Co-Build\]\(https:\/\/boringpe\.com\/co-build\)/);
+  assert.match(t, /\[Boring Marrow\]\(https:\/\/boringpe\.com\/boring-marrow\)/);
   const gpt = await A.page.request.get("/llms.txt", { headers: { "User-Agent": "Mozilla/5.0 (compatible; OAI-SearchBot/1.0)" } });
   assert.equal(gpt.status(), 200, "assistants' search fetchers can read it");
 });

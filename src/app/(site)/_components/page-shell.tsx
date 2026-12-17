@@ -1,43 +1,36 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-type Here = "build" | "co-build" | "own" | "enable" | "boring-marrow" | "impact-marrow" | "about" | "media";
+type Here = "boring-marrow" | "impact-marrow" | "about" | "media";
 
 /**
- * Where a page sits in Boring PE: Boring Marrow (the business) holds Build, Co-Build, Own and Enable.
- * Impact Marrow is the social side. The current page is lit; every box links to its page.
+ * Where a page sits in Boring PE. Boring Marrow is the business. Impact Marrow is the social side.
+ * Build, Co-Build, Own and Enable are named inside Boring Marrow. They are not their own pages.
  */
 export function StructureMap({ here }: { here: Here }) {
-  const box = (key: Here, label: string, note?: string, extra = "") => {
-    const on = here === key || (here === "about" && key !== "impact-marrow");
-    return (
-      <Link
-        href={`/${key}`}
-        aria-current={here === key ? "page" : undefined}
-        className={`block min-w-0 rounded-md border px-2.5 py-2.5 transition-colors ${extra} ${
-          on ? "border-blue-500 bg-blue-500/10 text-white" : "border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200"
-        }`}
-      >
-        <span className="block whitespace-nowrap text-sm font-medium">{label}</span>
-        {note ? <span className="mt-0.5 block text-[11px] leading-snug opacity-80">{note}</span> : null}
-      </Link>
-    );
-  };
+  const on = (key: Here) => here === key || (here === "about" && key === "boring-marrow");
+  const box = (key: Here, href: string, label: string, note?: string, extra = "") => (
+    <Link
+      href={href}
+      aria-current={here === key ? "page" : undefined}
+      className={`block min-w-0 rounded-md border px-2.5 py-2.5 transition-colors ${extra} ${
+        on(key) ? "border-blue-500 bg-blue-500/10 text-white" : "border-slate-800 text-slate-400 hover:border-slate-600 hover:text-slate-200"
+      }`}
+    >
+      <span className="block whitespace-nowrap text-sm font-medium">{label}</span>
+      {note ? <span className="mt-0.5 block text-[11px] leading-snug opacity-80">{note}</span> : null}
+    </Link>
+  );
   return (
     <figure className="w-full max-w-md" aria-label="Where this sits in Boring PE" data-structure-map>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <div className="flex-1 rounded-lg border border-slate-800 p-3">
-          <Link href="/about" className={`mb-3 block text-sm ${here === "about" ? "text-white" : "text-slate-300 hover:text-white"}`}>Boring PE</Link>
-          <p className="mb-2 text-[11px] uppercase tracking-[0.14em] text-slate-500">Boring Marrow · Business</p>
-          <div className="grid grid-cols-2 gap-2">
-            {box("build", "Build")}
-            {box("co-build", "Co-Build")}
-            {box("own", "Own")}
-            {box("enable", "Enable")}
-          </div>
+        <div className={`flex-1 rounded-lg border p-3 ${on("boring-marrow") ? "border-blue-500 bg-blue-500/10" : "border-slate-800"}`}>
+          <Link href="/boring-marrow" className={`block text-sm font-medium ${on("boring-marrow") ? "text-white" : "text-slate-300 hover:text-white"}`}>Boring Marrow</Link>
+          <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-slate-500">Business</p>
+          <p className="mt-2 text-sm text-slate-400">Build, Co-Build, Own, Enable</p>
         </div>
         <div className="sm:w-36 sm:shrink-0 sm:self-stretch">
-          {box("impact-marrow", "Impact Marrow", "Social", "sm:h-full")}
+          {box("impact-marrow", "/impact-marrow", "Impact Marrow", "Social", "sm:h-full")}
         </div>
       </div>
       <figcaption className="mt-2 text-[11px] text-slate-500">Where this sits in Boring PE</figcaption>

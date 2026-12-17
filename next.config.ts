@@ -26,6 +26,10 @@ const nextConfig: NextConfig = {
       { source: "/studio", destination: "/boring-marrow", permanent: true },
       { source: "/stack", destination: "/boring-marrow", permanent: true },
       { source: "/sevastack", destination: "/", permanent: true },
+      { source: "/build", destination: "/boring-marrow", permanent: true },
+      { source: "/co-build", destination: "/boring-marrow", permanent: true },
+      { source: "/own", destination: "/boring-marrow", permanent: true },
+      { source: "/enable", destination: "/boring-marrow", permanent: true },
       { source: "/portal/verticals/studio", destination: "/portal/verticals/stack", permanent: true },
     ];
   },
