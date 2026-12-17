@@ -35,11 +35,11 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
     <div className="mx-auto grid w-full max-w-4xl overflow-hidden rounded-2xl border border-slate-800 md:grid-cols-[minmax(12rem,0.78fr)_1.22fr]">
       <aside className="relative bg-slate-900 px-6 py-5 text-white sm:px-7">
         <p className="text-xs font-semibold tracking-[0.18em] text-blue-400">Connect with Us</p>
-        <h1 className="mt-2 text-2xl tracking-tight">Let’s talk</h1>
+        <h1 className="mt-2 text-2xl tracking-tight">Let’s Do Business</h1>
         <div className="mt-3 h-px w-16 bg-blue-500" />
         <div className="relative z-10 mt-5 flex flex-col gap-2">
           <button type="button" onClick={() => choose("contact")} aria-pressed={mode === "contact"} className={`rounded-full px-4 py-2.5 text-left text-sm font-semibold ${mode === "contact" ? "bg-blue-600 text-white" : "border border-slate-700 text-slate-300 hover:text-white"}`}>
-            Contact Us
+            Contact with Us
           </button>
           <button type="button" onClick={() => choose("dpdp")} aria-pressed={mode === "dpdp"} className={`rounded-full px-4 py-2.5 text-left text-sm font-semibold ${mode === "dpdp" ? "bg-blue-600 text-white" : "border border-slate-700 text-slate-300 hover:text-white"}`}>
             DPDP Act Request
@@ -52,7 +52,7 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
       <div className="bg-[#f6f3ec] px-6 py-5 text-slate-900 sm:px-7">
         {state?.ok ? (
           <div>
-            <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">{mode === "contact" ? "Contact Us" : "DPDP Act Request"}</p>
+            <p className="text-xs font-semibold tracking-[0.18em] text-slate-500">{mode === "contact" ? "Contact with Us" : "DPDP Act Request"}</p>
             <h2 className="mt-3 text-2xl font-semibold">Received.</h2>
             <p className="mt-2 text-slate-600">Boring PE will reply to the email you gave.</p>
           </div>
