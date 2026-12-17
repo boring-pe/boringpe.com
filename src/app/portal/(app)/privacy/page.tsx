@@ -85,8 +85,8 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
                     {row.kind === "correction" && latest ? (
                       <div className="grid gap-3 sm:grid-cols-3">
                         <label className="text-xs text-slate-400">Name<input name="correctName" defaultValue={latest.name} className={field} /></label>
-                        <label className="text-xs text-slate-400">Organisation<input name="correctOrg" defaultValue={latest.organisation} className={field} /></label>
-                        <label className="text-xs text-slate-400">Phone<input name="correctPhone" defaultValue={latest.phone} className={field} /></label>
+                        <label className="text-xs text-slate-400">Organisation<input name="correctOrg" defaultValue={latest.organisation ?? ""} className={field} /></label>
+                        <label className="text-xs text-slate-400">Phone<input name="correctPhone" defaultValue={latest.phone ?? ""} className={field} /></label>
                       </div>
                     ) : null}
                     <label className="block text-xs text-slate-400">
