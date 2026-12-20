@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHero } from "../_components/page-shell";
 
 export const metadata: Metadata = {
   title: "About Us · Boring PE",
@@ -6,11 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return (
-    <section className="px-6 pt-28 pb-20 lg:pt-32">
-      <div className="mx-auto w-full max-w-3xl">
-        <h1 className="text-4xl text-white sm:text-5xl">We Power and Do Business</h1>
-      </div>
-    </section>
-  );
+  return <PageHero title="We Power and Do Business" rule={false} />;
 }
