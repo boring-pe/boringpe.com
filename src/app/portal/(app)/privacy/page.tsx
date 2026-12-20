@@ -20,8 +20,8 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
   const user = await requireSection("privacy");
   const { notice } = await searchParams;
   const sql = await getSql();
-  const open = await sql.query<{ id: string; email: string; name: string; kind: string; detail: string; created_at: Date }>(
-    "select id, email, name, kind, detail, created_at from privacy_requests where status = 'open' order by created_at",
+  const open = await sql.query<{ id: string; email: string; name: string; phone: string | null; kind: string; detail: string; created_at: Date }>(
+    "select id, email, name, phone, kind, detail, created_at from privacy_requests where status = 'open' order by created_at",
   );
   const emails = [...new Set(open.map((row) => row.email.toLowerCase()))];
   const connect = emails.length
@@ -74,7 +74,7 @@ export default async function PrivacyPage({ searchParams }: { searchParams: Prom
               return (
                 <li key={row.id} className="space-y-4 px-5 py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="text-sm text-white">{row.name} · {row.email}</p>
+                    <p className="text-sm text-white">{row.name} · {row.email}{row.phone ? ` · ${row.phone}` : ""}</p>
                     <p className="text-xs text-slate-500">{new Date(row.created_at).toISOString().slice(0, 16).replace("T", " ")} UTC</p>
                   </div>
                   <p className="text-sm text-blue-300">{label(row.kind)}</p>

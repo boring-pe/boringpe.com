@@ -67,10 +67,16 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
                 <input name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" className={input} />
               </label>
             </div>
-            <label className="mt-3 block text-xs font-semibold tracking-[0.14em] text-slate-600">
-              Subject <span className="font-normal normal-case tracking-normal text-slate-400">(optional)</span>
-              <input name="subject" maxLength={160} defaultValue={topic} className={input} />
-            </label>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              <label className="block text-xs font-semibold tracking-[0.14em] text-slate-600">
+                Mobile no. <span className="text-blue-700">*</span>
+                <input name="phone" type="tel" required maxLength={20} autoComplete="tel" inputMode="tel" placeholder="+91" className={input} />
+              </label>
+              <label className="block text-xs font-semibold tracking-[0.14em] text-slate-600">
+                Subject <span className="font-normal normal-case tracking-normal text-slate-400">(optional)</span>
+                <input name="subject" maxLength={160} defaultValue={topic} className={input} />
+              </label>
+            </div>
             <label className="mt-3 block text-xs font-semibold tracking-[0.14em] text-slate-600">
               Message <span className="text-blue-700">*</span>
               <textarea name="message" required minLength={4} maxLength={2000} rows={3} onChange={(e) => setCount(e.target.value.length)} className={`${input} resize-y`} />
@@ -102,6 +108,10 @@ export function ConnectForm({ subject = "" }: { subject?: string }) {
                 <input name="email" type="email" required maxLength={254} autoComplete="email" inputMode="email" className={input} />
               </label>
             </div>
+            <label className="mt-3 block text-xs font-semibold tracking-[0.14em] text-slate-600">
+              Mobile no. <span className="text-blue-700">*</span>
+              <input name="phone" type="tel" required maxLength={20} autoComplete="tel" inputMode="tel" placeholder="+91" className={input} />
+            </label>
             <label className="mt-3 block text-xs font-semibold tracking-[0.14em] text-slate-600">
               What you are asking for
               <select name="kind" required defaultValue="access" className={input}>
