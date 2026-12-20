@@ -39,12 +39,12 @@ export function StructureMap({ here }: { here: Here }) {
 }
 
 /** A page's opening: the title and its text. An illustration sits on the right only when one is given. */
-export function PageHero({ title, lead, body, art, compact, rule = true }: { title: string; lead?: string; body?: string; art?: React.ReactNode; compact?: boolean; rule?: boolean }) {
+export function PageHero({ title, lead, body, art, compact, rule = true, center = false }: { title: string; lead?: string; body?: string; art?: React.ReactNode; compact?: boolean; rule?: boolean; center?: boolean }) {
   const edge = rule ? "border-b border-slate-800 " : "";
   return (
     <section className={compact ? `${edge}px-6 pt-24 pb-10 lg:pt-28 lg:pb-14` : `${edge}pt-32 pb-14 md:pt-40 md:pb-20 px-6`}>
-      <div className={`mx-auto grid max-w-6xl gap-8 sm:gap-10 ${art ? "md:grid-cols-[minmax(0,1fr)_minmax(14rem,26rem)] md:items-center" : ""}`}>
-        <div className="min-w-0 max-w-2xl">
+      <div className={`mx-auto grid max-w-6xl gap-8 sm:gap-10 ${center ? "text-center" : ""} ${art ? "md:grid-cols-[minmax(0,1fr)_minmax(14rem,26rem)] md:items-center" : ""}`}>
+        <div className={`min-w-0 ${center ? "mx-auto" : "max-w-2xl"}`}>
           <h1 className="mb-4 text-4xl text-white sm:mb-6 sm:text-5xl md:text-6xl">{title}</h1>
           {lead ? <p className="mb-5 text-lg leading-snug text-slate-200 sm:text-xl md:text-2xl">{lead}</p> : null}
           {body

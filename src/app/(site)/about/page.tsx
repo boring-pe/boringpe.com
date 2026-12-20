@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  return <PageHero title="We Power and Do Business" rule={false} />;
+  return <PageHero title="We Power and Do Business" rule={false} center />;
 }
