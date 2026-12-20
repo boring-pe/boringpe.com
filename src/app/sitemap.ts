@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const PAGES = ["", "/boring-marrow", "/impact-marrow", "/media", "/connect", "/career", "/legal"];
+const PAGES = ["", "/boring-marrow", "/impact-marrow", "/media", "/about", "/connect", "/career", "/legal"];
 
 /** The public pages of boringpe.com, for search engines. The portal is never listed. */
 export default function sitemap(): MetadataRoute.Sitemap {
