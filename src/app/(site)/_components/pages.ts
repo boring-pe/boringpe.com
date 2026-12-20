@@ -5,5 +5,5 @@ export const SITE_PAGES = [
   { href: "/impact-marrow", label: "Impact Marrow" },
   { href: "/media", label: "Media" },
   { href: "/legal", label: "Legal" },
-  { href: "/why-boring", label: "Why Boring ?" },
+  { href: "/why-boring", label: "Why Boring" },
 ] as const;
